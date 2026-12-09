@@ -1,0 +1,2 @@
+1. tsx should be installed under devDependencies because it's a development tool used to execute TypeScript files during development.
+2. if next.js by default create a git repo when creating a next.js application run 'Remove-Item -Recurse -Force .git' to remove the git repo.
