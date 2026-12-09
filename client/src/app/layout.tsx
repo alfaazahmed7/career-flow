@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-providers";
 import { Navbar } from "@/components/shared/navbar/navbar";
-import { Footer } from "@/components/homepage/footer/footer";
+import { Footer } from "@/components/shared/footer/footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+const Manrole = Manrope({
+  variable: "--font-maprope",
+  subsets: ["latin"]
 });
 
 const geistMono = Geist_Mono({
@@ -25,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${Manrole.className} h-full antialiased`}
     >
       <body className="min-h-screen flex flex-col">
         <ThemeProvider
