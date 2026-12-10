@@ -89,13 +89,13 @@ export function Navbar() {
         <div className="hidden lg:flex items-center gap-3">
           <ThemeToggle />
           <Link
-            href="/login"
+            href="/sign-in"
             className="text-sm font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 px-3 py-1.5 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
           >
             Login
           </Link>
           <Link
-            href="/register"
+            href="/sign-up"
             className="px-4 py-1.5 rounded-lg bg-indigo-600 text-white text-sm font-medium shadow-sm hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-colors"
           >
             Get Started
@@ -149,14 +149,14 @@ export function Navbar() {
 
         <div className="mt-4 border-t border-black/10 dark:border-white/10 pt-4 flex flex-col gap-2">
           <Link
-            href="/login"
+            href="/sign-in"
             onClick={closeMenu}
             className="block text-center py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
           >
             Login
           </Link>
           <Link
-            href="/register"
+            href="/sign-up"
             onClick={closeMenu}
             className="block text-center py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-medium shadow-sm hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-colors"
           >

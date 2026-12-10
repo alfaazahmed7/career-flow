@@ -4,7 +4,6 @@ import Link from "next/link";
 import { FiGithub, FiLinkedin, FiTwitter, FiMail } from "react-icons/fi";
 
 export function Footer() {
-  const year = new Date().getFullYear();
 
   const navLinks = [
     { label: "Home", href: "/" },
@@ -163,7 +162,7 @@ export function Footer() {
         <div className="border-t border-black/10 dark:border-white/10 pt-6">
           <div className="flex flex-col sm:flex-row justify-between gap-4 text-neutral-600 dark:text-neutral-400 text-sm">
             <span>
-              © {year} CareerFlow. All rights reserved.
+              © 2026 CareerFlow. All rights reserved.
             </span>
             <span>Built to help job seekers land their next role.</span>
           </div>
