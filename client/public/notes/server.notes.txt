@@ -1,0 +1,1 @@
+1. checking .env uri exitign -> console.log('DATABASE_URL exists:', !!process.env.DATABASE_URL);

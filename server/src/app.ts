@@ -2,6 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 dotenv.config();
+import cookieParser from 'cookie-parser';
+import errorMiddleware from './middlewares/error.middleware.js';
 
 const app = express();
 app.use(cors({
@@ -9,9 +11,19 @@ app.use(cors({
     credentials: true
 }));
 app.use(express.json());
+app.use(cookieParser());
 
 app.get('/', (req, res) => {
     res.send('Career-Flow server is running properly')
 });
+
+// route imports
+import authRoutes from './routes/auth.route.js';
+
+// routes
+app.use('/api', authRoutes);
+
+// global error handler
+app.use(errorMiddleware);
 
 export default app;
