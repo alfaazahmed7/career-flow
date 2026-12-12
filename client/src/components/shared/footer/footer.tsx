@@ -17,8 +17,8 @@ export function Footer() {
   ];
 
   const accountLinks = [
-    { label: "Login", href: "/login" },
-    { label: "Register", href: "/register" },
+    { label: "Login", href: "/sign-in" },
+    { label: "Register", href: "/sign-up" },
   ];
 
   const legalLinks = [

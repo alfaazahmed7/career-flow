@@ -3,3 +3,15 @@
 2. if next.js by default create a git repo when creating a next.js application run 'Remove-Item -Recurse -Force .git' to remove the git repo.
 
 3. instanceof -> we use instanceof to check whether an object is an instance of a particular class or constructor function.
+
+4. TypeScript ??
+?? in TypeScript is called the Nullish Coalescing Operator.
+It is used to provide a default value when a variable is null or undefined.
+It works like this:
+- If value is null or undefined, return defaultValue.
+- Otherwise, return the original value.
+
+example:
+const username = null;
+const result = username ?? "Guest";
+console.log(result); // "Guest"

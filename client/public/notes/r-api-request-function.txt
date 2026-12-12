@@ -1,0 +1,1010 @@
+# REUSABLE API REQUEST FUNCTION
+## Next.js + TypeScript + Native Fetch API
+
+==================================================
+1. WHAT IS A REUSABLE API REQUEST FUNCTION?
+==================================================
+
+A reusable API request function is a function that handles common HTTP request operations in one place.
+
+Normally, when writing individual API services, we repeatedly write:
+
+- Base URL validation.
+- fetch() configuration.
+- HTTP methods.
+- Request headers.
+- Credentials configuration.
+- JSON serialization.
+- Response parsing.
+- Error handling.
+
+Instead of repeating these operations in every service, we create one reusable function called apiRequest().
+
+Individual services only need to provide:
+
+- API endpoint.
+- HTTP method.
+- Request body (if required).
+- Expected response type.
+
+Example:
+
+apiRequest<Registration>('/api/n/auth/register', {
+    method: 'POST',
+    body: registrationData
+});
+
+IMPORTANT:
+The reusable function handles the common request operations. Individual services describe what API they want to call.
+
+==================================================
+2. FOLDER STRUCTURE
+==================================================
+
+Recommended structure:
+
+src/
+|
+|-- lib/
+|   |-- apiRequest.ts
+|
+|-- services/
+|   |-- auth.services.ts
+|   |-- laptop.services.ts
+|
+|-- types/
+    |-- auth.type.ts
+
+apiRequest.ts:
+Contains the reusable HTTP request function.
+
+auth.services.ts:
+Contains individual authentication services such as registerUser, loginUser, getMe, and logoutUser.
+
+auth.type.ts:
+Contains TypeScript types and interfaces for authentication.
+
+==================================================
+3. COMPLETE REUSABLE FUNCTION
+==================================================
+
+File: src/lib/apiRequest.ts
+
+const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL;
+
+type ApiRequestOptions = Omit<RequestInit, 'body'> & {
+    body?: unknown;
+};
+
+export const apiRequest = async <T>(
+    endpoint: string,
+    options: ApiRequestOptions = {}
+): Promise<T> => {
+    if (!baseUrl) {
+        throw new Error('NEXT_PUBLIC_SERVER_URL is not configured!');
+    }
+
+    const headers = new Headers(options.headers);
+
+    if (options.body !== undefined && !headers.has('Content-Type')) {
+        headers.set('Content-Type', 'application/json');
+    }
+
+    const res = await fetch(`${baseUrl}${endpoint}`, {
+        ...options,
+        headers,
+        credentials: options.credentials ?? 'include',
+        body: options.body === undefined
+            ? undefined
+            : JSON.stringify(options.body)
+    });
+
+    const data = await res.json().catch(() => null);
+
+    if (!res.ok) {
+        throw new Error(
+            data?.message || `Request failed with status ${res.status}`
+        );
+    }
+
+    return data as T;
+};
+
+
+==================================================
+4. LINE-BY-LINE EXPLANATION
+==================================================
+
+------------------------------------------
+A. BASE URL
+------------------------------------------
+
+const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL;
+
+Purpose:
+Retrieves the backend server URL from the environment variables.
+
+Example .env:
+
+NEXT_PUBLIC_SERVER_URL=http://localhost:8000
+
+When calling:
+
+apiRequest('/api/n/auth/register');
+
+The final URL becomes:
+
+http://localhost:8000/api/n/auth/register
+
+WHY NEXT_PUBLIC_?
+
+Next.js exposes environment variables prefixed with NEXT_PUBLIC_ to browser-side JavaScript.
+
+Since client-side services need to access the backend URL, this prefix is appropriate.
+
+IMPORTANT:
+Never store secret keys, passwords, or private credentials in NEXT_PUBLIC_ environment variables.
+
+------------------------------------------
+B. API REQUEST OPTIONS TYPE
+------------------------------------------
+
+type ApiRequestOptions = Omit<RequestInit, 'body'> & {
+    body?: unknown;
+};
+
+This is a custom TypeScript type.
+
+It combines three important TypeScript concepts:
+
+1. RequestInit
+2. Omit
+3. unknown
+
+1. WHAT IS RequestInit?
+
+RequestInit is a built-in TypeScript type used by the native fetch() API.
+
+It describes the available fetch configuration properties.
+
+Important properties:
+
+method       -> GET, POST, PUT, PATCH, DELETE
+headers      -> HTTP request headers
+credentials  -> Cookie and credential handling
+body         -> Data sent to the server
+cache        -> Fetch caching configuration
+signal       -> Request cancellation
+
+Example:
+
+const options: RequestInit = {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    credentials: 'include',
+    body: JSON.stringify({ name: 'Alfaaz' })
+};
+
+
+2. WHAT IS OMIT?
+
+Omit is a built-in TypeScript utility type.
+
+It creates a new type by removing a specific property from an existing type.
+
+Syntax:
+
+Omit<ExistingType, 'propertyName'>
+
+Example:
+
+Omit<RequestInit, 'body'>
+
+Meaning:
+
+Take all properties from RequestInit except body.
+
+WHY REMOVE BODY?
+
+The original RequestInit.body accepts specific types such as:
+
+- string
+- FormData
+- Blob
+- URLSearchParams
+- ArrayBuffer
+
+But we want our reusable function to accept normal JavaScript objects.
+
+Therefore, we remove the original body property and define our own.
+
+
+3. WHY body?: unknown?
+
+body?: unknown;
+
+The question mark (?) means the property is optional.
+
+unknown means the property can accept different types of values, but TypeScript requires safe handling before performing operations on it.
+
+Example:
+
+body: {
+    name: 'Alfaaz',
+    email: 'alfaaz@example.com',
+    password: '123456'
+}
+
+We can pass a normal JavaScript object without manually using JSON.stringify().
+
+WHY UNKNOWN INSTEAD OF ANY?
+
+unknown is safer than any.
+
+With any, TypeScript allows almost every operation without checking the value.
+
+With unknown, TypeScript requires you to handle the value safely before using it.
+
+IMPORTANT:
+The current implementation assumes that the body contains JSON-compatible data. It does not yet support FormData correctly.
+
+------------------------------------------
+C. GENERIC FUNCTION
+------------------------------------------
+
+export const apiRequest = async <T>(
+    endpoint: string,
+    options: ApiRequestOptions = {}
+): Promise<T> => {
+
+There are four important concepts here.
+
+1. GENERICS: <T>
+
+Generics allow a function to work with different data types without creating separate functions for every type.
+
+Example:
+
+apiRequest<Registration>('/api/n/auth/register');
+
+Here, T becomes Registration.
+
+Another example:
+
+apiRequest<Login>('/api/n/auth/login');
+
+Here, T becomes Login.
+
+Another example:
+
+apiRequest<UserProfile>('/api/n/auth/get-me');
+
+Here, T becomes UserProfile.
+
+The same function can handle different response types.
+
+2. endpoint: string
+
+This represents the API endpoint.
+
+Examples:
+
+'/api/n/auth/register'
+'/api/n/auth/login'
+'/api/n/auth/logout'
+'/api/n/auth/get-me'
+
+The endpoint is combined with the base URL to create the complete API URL.
+
+3. options: ApiRequestOptions = {}
+
+This represents the request configuration.
+
+It accepts:
+
+- HTTP method.
+- Headers.
+- Credentials.
+- Request body.
+- Other supported fetch options.
+
+The = {} means that if no options are provided, an empty object is used.
+
+Example:
+
+apiRequest<UserProfile>('/api/n/auth/get-me');
+
+No options are provided here.
+
+The fetch API uses GET as its default method.
+
+4. Promise<T>
+
+The function is asynchronous because it uses async/await.
+
+An async function always returns a Promise.
+
+Promise<T> means the Promise resolves to the expected type T.
+
+Example:
+
+const response = await apiRequest<Registration>(
+    '/api/n/auth/register',
+    {
+        method: 'POST',
+        body: registrationData
+    }
+);
+
+TypeScript understands that response has the Registration type.
+
+------------------------------------------
+D. BASE URL VALIDATION
+------------------------------------------
+
+if (!baseUrl) {
+    throw new Error('NEXT_PUBLIC_SERVER_URL is not configured!');
+}
+
+Before making an API request, we check whether the backend URL exists.
+
+WHY?
+
+Without this validation, the final request URL might become:
+
+undefined/api/n/auth/register
+
+This would cause an unnecessary network error.
+
+Instead, we throw a meaningful error immediately.
+
+REMEMBER:
+
+throw stops normal execution and sends the error to the calling function's error-handling mechanism.
+
+------------------------------------------
+E. HEADERS API
+------------------------------------------
+
+const headers = new Headers(options.headers);
+
+Headers is a built-in Web API used to manage HTTP request headers.
+
+It provides useful methods:
+
+headers.set()
+Adds or updates a header.
+
+headers.get()
+Retrieves a header value.
+
+headers.has()
+Checks whether a header exists.
+
+headers.delete()
+Removes a header.
+
+Example:
+
+const headers = new Headers();
+
+headers.set('Content-Type', 'application/json');
+
+headers.set('Authorization', 'Bearer your-token');
+
+const contentType = headers.get('Content-Type');
+
+WHY USE new Headers(options.headers)?
+
+It creates a Headers object using the headers already provided in the request options.
+
+This allows us to work with headers consistently, whether they were provided as an object, an existing Headers instance, or another supported format.
+
+------------------------------------------
+F. CONTENT-TYPE CONFIGURATION
+------------------------------------------
+
+if (options.body !== undefined && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+}
+
+This condition contains two checks.
+
+FIRST CONDITION:
+
+options.body !== undefined
+
+Checks whether the request contains a body.
+
+Example:
+
+apiRequest('/api/n/auth/register', {
+    method: 'POST',
+    body: registrationData
+});
+
+Here, the condition is true.
+
+But:
+
+apiRequest('/api/n/auth/get-me');
+
+Here, the condition is false.
+
+SECOND CONDITION:
+
+!headers.has('Content-Type')
+
+The ! symbol means NOT.
+
+This checks whether the Content-Type header has not already been provided.
+
+WHY CHECK IT?
+
+We don't want to overwrite a Content-Type header that the caller explicitly provided.
+
+FINALLY:
+
+headers.set('Content-Type', 'application/json');
+
+This tells the backend that the request body contains JSON data.
+
+Example HTTP header:
+
+Content-Type: application/json
+
+This is important when the Express backend uses:
+
+app.use(express.json());
+
+------------------------------------------
+G. FETCH REQUEST
+------------------------------------------
+
+const res = await fetch(`${baseUrl}${endpoint}`, {
+    ...options,
+    headers,
+    credentials: options.credentials ?? 'include',
+    body: options.body === undefined
+        ? undefined
+        : JSON.stringify(options.body)
+});
+
+This is where the actual HTTP request happens.
+
+Let's understand each part.
+
+1. CONSTRUCT THE URL
+
+`${baseUrl}${endpoint}`
+
+Example:
+
+baseUrl = 'http://localhost:8000'
+
+endpoint = '/api/n/auth/register'
+
+Final URL:
+
+http://localhost:8000/api/n/auth/register
+
+
+2. SPREAD OPERATOR: ...options
+
+The spread operator copies the properties of the options object into the fetch configuration.
+
+Example:
+
+const options = {
+    method: 'POST',
+    body: registrationData
+};
+
+Using:
+
+...options
+
+Copies the method and body properties into the new object.
+
+IMPORTANT:
+Properties written after ...options override properties with the same name.
+
+That is why headers, credentials, and body are explicitly configured afterward.
+
+
+3. HEADERS
+
+headers,
+
+Uses the Headers object created and configured earlier.
+
+It contains the required HTTP request headers.
+
+
+4. CREDENTIALS
+
+credentials: options.credentials ?? 'include',
+
+This is particularly important for cookie-based authentication.
+
+The credentials option controls how the browser handles credentials, including cookies.
+
+There are three possible values:
+
+omit:
+Never send credentials.
+
+same-origin:
+Send credentials only for same-origin requests.
+
+include:
+Include credentials even for cross-origin requests.
+
+EXAMPLE:
+
+Frontend:
+http://localhost:3000
+
+Backend:
+http://localhost:8000
+
+These are different origins because their ports are different.
+
+Since the application uses HTTP-only cookies for authentication, we need:
+
+credentials: 'include'
+
+WHAT IS THE ?? OPERATOR?
+
+It is called the nullish coalescing operator.
+
+options.credentials ?? 'include'
+
+Meaning:
+
+- If options.credentials is null or undefined, use 'include'.
+- Otherwise, use the provided value.
+
+Example:
+
+credentials: 'omit'
+
+This overrides the default.
+
+IMPORTANT:
+For cross-origin cookies, the Express CORS configuration must also allow credentials and specify the frontend origin. Cookie settings such as SameSite and Secure must be compatible with the deployment environment.
+
+
+5. JSON.STRINGIFY()
+
+body: options.body === undefined
+    ? undefined
+    : JSON.stringify(options.body)
+
+Native fetch() does not automatically convert ordinary JavaScript objects into JSON strings.
+
+Example JavaScript object:
+
+{
+    name: 'Alfaaz',
+    email: 'alfaaz@example.com'
+}
+
+JSON.stringify() converts it into a JSON string:
+
+'{"name":"Alfaaz","email":"alfaaz@example.com"}'
+
+The Express backend can then parse the JSON request body.
+
+WHAT IS THE TERNARY OPERATOR?
+
+Syntax:
+
+condition ? valueIfTrue : valueIfFalse
+
+In this function:
+
+If the body is undefined:
+    Return undefined.
+
+Otherwise:
+    Convert the body into a JSON string.
+
+WHY?
+
+GET requests generally don't need a request body.
+
+We don't want to serialize an undefined value.
+
+------------------------------------------
+H. RESPONSE PARSING
+------------------------------------------
+
+const data = await res.json().catch(() => null);
+
+After receiving the HTTP response, we parse its JSON body.
+
+Example Express response:
+
+{
+    success: true,
+    message: 'User registered successfully',
+    user: {
+        name: 'Alfaaz',
+        email: 'alfaaz@example.com'
+    }
+}
+
+res.json() converts the JSON response into a JavaScript object.
+
+WHY .catch(() => null)?
+
+Sometimes the backend might return:
+
+- An empty response.
+- Invalid JSON.
+- A response that cannot be parsed as JSON.
+
+In these situations, res.json() rejects its Promise.
+
+The catch prevents the parsing error from immediately stopping execution.
+
+Instead, data becomes null.
+
+We can then check the HTTP status and generate an appropriate error.
+
+IMPORTANT:
+This implementation assumes JSON responses. It is not intended for file downloads or other non-JSON response formats.
+
+------------------------------------------
+I. ERROR HANDLING
+------------------------------------------
+
+if (!res.ok) {
+    throw new Error(
+        data?.message || `Request failed with status ${res.status}`
+    );
+}
+
+WHAT IS res.ok?
+
+res.ok is a Boolean property.
+
+It tells us whether the HTTP status code indicates success.
+
+Examples:
+
+200 -> OK
+201 -> Created
+400 -> Bad Request
+401 -> Unauthorized
+404 -> Not Found
+500 -> Internal Server Error
+
+For successful HTTP status codes, res.ok is true.
+
+For unsuccessful HTTP status codes, res.ok is false.
+
+If the response is unsuccessful, we throw an error.
+
+WHAT IS OPTIONAL CHAINING: ?. ?
+
+data?.message
+
+It safely accesses the message property.
+
+If data is null or undefined, it doesn't throw another error.
+
+WHAT IS THE || OPERATOR?
+
+It is called the logical OR operator.
+
+Example:
+
+data?.message || 'Request failed'
+
+Meaning:
+
+- If the backend provides an error message, use it.
+- Otherwise, use the fallback message.
+
+Example error:
+
+Request failed with status 500
+
+WHY THROW AN ERROR?
+
+Throwing an error allows the calling service or component to catch it.
+
+Example:
+
+try {
+    await registerUser(registrationData);
+} catch (error) {
+    console.error(error);
+}
+
+------------------------------------------
+J. RETURN RESPONSE
+------------------------------------------
+
+return data as T;
+
+Finally, we return the parsed response.
+
+WHAT IS AS T?
+
+It is a TypeScript type assertion.
+
+It tells TypeScript to treat the returned data as the expected generic type.
+
+Example:
+
+apiRequest<Registration>('/api/n/auth/register');
+
+Here, T is Registration.
+
+Therefore:
+
+return data as T;
+
+Behaves like:
+
+return data as Registration;
+
+IMPORTANT:
+
+Type assertion does not validate the actual response at runtime.
+
+It only informs TypeScript about the expected type.
+
+The frontend response types must match the actual JSON returned by the backend.
+
+==================================================
+5. HOW TO USE THE FUNCTION
+==================================================
+
+Example authentication services:
+
+File: src/services/auth.services.ts
+
+import { apiRequest } from '@/lib/apiRequest';
+
+// Register
+export const registerUser = async (
+    registrationData: registerUserData
+): Promise<Registration> => {
+    return apiRequest<Registration>('/api/n/auth/register', {
+        method: 'POST',
+        body: registrationData
+    });
+};
+
+
+// Login
+export const loginUser = async (
+    loginData: loginUserData
+): Promise<Login> => {
+    return apiRequest<Login>('/api/n/auth/login', {
+        method: 'POST',
+        body: loginData
+    });
+};
+
+
+// Get Me
+export const getMe = async (): Promise<UserProfile> => {
+    return apiRequest<UserProfile>('/api/n/auth/get-me');
+};
+
+
+// Logout
+export const logoutUser = async (): Promise<Logout> => {
+    return apiRequest<Logout>('/api/n/auth/logout', {
+        method: 'POST'
+    });
+};
+
+
+Notice:
+
+- No repeated fetch().
+- No repeated base URL validation.
+- No repeated JSON parsing.
+- No repeated error handling.
+- No repeated credentials configuration.
+
+Each service only describes its API endpoint and required request data.
+
+==================================================
+6. USING THE SAME FUNCTION FOR OTHER SERVICES
+==================================================
+
+The reusable function can also handle laptop services, review services, and other application features.
+
+GET request:
+
+export const getAllLaptops = async (): Promise<LaptopsResponse> => {
+    return apiRequest<LaptopsResponse>('/api/n/laptops');
+};
+
+
+POST request:
+
+export const createLaptop = async (
+    laptopData: CreateLaptopData
+): Promise<CreateLaptopResponse> => {
+    return apiRequest<CreateLaptopResponse>('/api/n/laptops', {
+        method: 'POST',
+        body: laptopData
+    });
+};
+
+
+PATCH request:
+
+export const updateLaptop = async (
+    id: string,
+    updateData: UpdateLaptopData
+): Promise<UpdateLaptopResponse> => {
+    return apiRequest<UpdateLaptopResponse>(`/api/n/laptops/${id}`, {
+        method: 'PATCH',
+        body: updateData
+    });
+};
+
+
+DELETE request:
+
+export const deleteLaptop = async (
+    id: string
+): Promise<DeleteLaptopResponse> => {
+    return apiRequest<DeleteLaptopResponse>(`/api/n/laptops/${id}`, {
+        method: 'DELETE'
+    });
+};
+
+
+==================================================
+7. IMPORTANT TYPESCRIPT CONCEPTS TO REMEMBER
+==================================================
+
+1. RequestInit
+   Built-in TypeScript type for fetch configuration.
+
+2. Omit
+   Removes a specific property from an existing type.
+
+3. unknown
+   Accepts different values but requires safe handling.
+
+4. Generics <T>
+   Allow functions to work with different data types.
+
+5. Promise<T>
+   Describes an asynchronous result of type T.
+
+6. Headers
+   Built-in Web API for managing HTTP headers.
+
+7. Spread operator (...)
+   Copies properties from an object into another object.
+
+8. Nullish coalescing (??)
+   Provides a fallback when a value is null or undefined.
+
+9. Optional chaining (?.)
+   Safely accesses properties of potentially null or undefined values.
+
+10. JSON.stringify()
+    Converts JavaScript values into JSON strings.
+
+11. res.json()
+    Parses the response body as JSON.
+
+12. res.ok
+    Indicates whether the HTTP response status is successful.
+
+13. Ternary operator (? :)
+    Returns one of two values depending on a condition.
+
+14. Type assertion (as T)
+    Tells TypeScript to treat a value as a particular type without runtime validation.
+
+==================================================
+8. IMPORTANT LIMITATIONS AND FUTURE IMPROVEMENTS
+==================================================
+
+1. FORM DATA SUPPORT
+
+The current function always applies JSON.stringify() to a defined body.
+
+This means it does not correctly support FormData uploads.
+
+For future image uploads, extend the helper to detect FormData.
+
+When sending FormData:
+
+- Do not use JSON.stringify().
+- Do not manually set Content-Type to application/json.
+- Let the browser set the multipart/form-data Content-Type and boundary automatically.
+
+2. RESPONSE FORMAT
+
+The current implementation assumes the backend always returns JSON.
+
+For file downloads, plain text, or other response formats, the helper needs to support different response types.
+
+3. GENERIC TYPE SAFETY
+
+Using apiRequest<Registration>() does not guarantee that the backend actually returns a Registration object.
+
+The generic only provides compile-time TypeScript information.
+
+Runtime validation requires a validation library or explicit validation logic.
+
+4. AUTHENTICATION COOKIES
+
+credentials: 'include' allows the browser to include cookies in cross-origin requests.
+
+The backend must also configure CORS correctly.
+
+For example:
+
+- Allow the frontend origin.
+- Enable credentials.
+- Configure compatible cookie options.
+
+5. ERROR HANDLING
+
+The helper throws errors when the HTTP response is unsuccessful.
+
+Individual components or services should catch these errors where appropriate and display useful feedback.
+
+==================================================
+9. FINAL REVISION
+==================================================
+
+WHAT DOES apiRequest() HANDLE?
+
+1. Checks the backend URL.
+2. Configures request headers.
+3. Sets JSON Content-Type when appropriate.
+4. Configures credentials.
+5. Makes the fetch request.
+6. Converts JavaScript request data into JSON.
+7. Parses the backend response.
+8. Handles unsuccessful HTTP responses.
+9. Returns the response using the expected TypeScript type.
+
+WHY CREATE IT?
+
+To avoid repeating common HTTP request logic in every service.
+
+ARCHITECTURE:
+
+lib/apiRequest.ts
+    |
+    |-- Handles common HTTP request logic
+    |
+services/auth.services.ts
+services/laptop.services.ts
+services/review.services.ts
+    |
+    |-- Each service defines its own API operation
+
+FINAL PRINCIPLE:
+
+ONE REUSABLE REQUEST FUNCTION + MULTIPLE INDEPENDENT SERVICE FUNCTIONS.
+
+Keep the reusable function responsible for common HTTP operations.
+
+Keep individual services responsible for describing their specific API requests.
+
+Don't add unnecessary complexity. Extend the function only when your application actually needs additional capabilities.
+
+==================================================
+END OF NOTES
+==================================================
