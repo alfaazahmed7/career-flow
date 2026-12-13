@@ -131,9 +131,10 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
           </div>
         </div>
         <div className="flex flex-col gap-1 mt-2">
-          <button
+          <Link
+            href='/profile'
             type="button"
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/10"
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/10"
             onClick={closeDropdown}
           >
             <div
@@ -142,10 +143,11 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
               <FiUser className="h-4 w-4 text-indigo-600" />
             </div>
             Profile
-          </button>
-          <button
+          </Link>
+          <Link
+            href='/dashboard'
             type="button"
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/10"
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/10"
             onClick={closeDropdown}
           >
             <div
@@ -154,11 +156,11 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
               <FiGrid className="h-4 w-4 text-indigo-600" />
             </div>
             Dashboard
-          </button>
+          </Link>
           <button
             type="button"
             disabled={isLoggingOut}
-            className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors text-red-600 dark:text-red-400 hover:bg-red-500/10 ${isLoggingOut ? "opacity-50" : ""}`}
+            className={`flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors text-red-600 dark:text-red-400 hover:bg-red-500/10 ${isLoggingOut ? "opacity-50" : ""}`}
             onClick={handleLogout}
           >
             <div
@@ -271,9 +273,10 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
                       </div>
                     </div>
                     <div className="p-2">
-                      <button
+                      <Link
+                        href='/profile'
                         type="button"
-                        className="flex w-full items-center gap-3 rounded-xl px-3 py-1text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/10"
+                        className="flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/10"
                         onClick={closeDropdown}
                       >
                         <div
@@ -282,8 +285,9 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
                           <FiUser className="h-4 w-4 text-indigo-600" />
                         </div>
                         Profile
-                      </button>
-                      <button
+                      </Link>
+                      <Link
+                        href='/dashboard'
                         type="button"
                         className="flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/10"
                         onClick={closeDropdown}
@@ -294,12 +298,12 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
                           <FiGrid className="h-4 w-4 text-indigo-600" />
                         </div>
                         Dashboard
-                      </button>
+                      </Link>
                       <div className="my-1 h-px bg-black/10 dark:bg-white/10" />
                       <button
                         type="button"
                         disabled={isLoggingOut}
-                        className={`flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors text-red-600 dark:text-red-400 hover:bg-red-500/10 ${isLoggingOut ? "opacity-50" : ""}`}
+                        className={`flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors text-red-600 dark:text-red-400 hover:bg-red-500/10 cursor-pointer ${isLoggingOut ? "opacity-50" : ""}`}
                         onClick={handleLogout}
                       >
                         <div

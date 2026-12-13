@@ -1,0 +1,14 @@
+import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+    return (
+        <div className="h-dvh overflow-hidden">
+            <div className="mx-auto flex h-full max-w-7xl flex-col gap-3 p-3 sm:p-4 md:flex-row md:gap-4 md:p-5">
+                <DashboardSidebar />
+                <main className="min-w-0 flex-1 overflow-y-auto rounded-2xl border border-black/10 p-4 shadow-sm dark:border-white/10 sm:p-6 lg:p-8">
+                    {children}
+                </main>
+            </div>
+        </div>
+    );
+}

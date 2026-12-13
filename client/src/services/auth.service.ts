@@ -1,5 +1,5 @@
 import { apiRequest } from "@/lib/apiRequest";
-import { LoginUserData, LoginUserResponse, logoutUserResponse, RegisterUserData, RegisterUserResponse } from "@/types/auth";
+import { LoginUserData, LoginUserResponse, logoutUserResponse, RegisterUserData, RegisterUserResponse } from "@/types/auth.type";
 
 export const registerUser = async (
     registrationData: RegisterUserData
