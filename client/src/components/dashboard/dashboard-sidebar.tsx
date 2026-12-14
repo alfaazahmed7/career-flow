@@ -182,11 +182,6 @@ export function DashboardSidebar() {
                     <Logo showText={!collapsed} />
                 </div>
                 <nav aria-label="Dashboard navigation" className="flex-1 overflow-y-auto px-3 py-4">
-                    {/* {!collapsed && (
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 px-3 mb-2">
-                            MENU
-                        </p>
-                    )} */}
                     <ul className="space-y-1">
                         {dashboardLinks.map((link) => {
                             const active = isLinkActive(pathname, link.href);

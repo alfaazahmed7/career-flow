@@ -1,6 +1,6 @@
 "use client";
 
-import { logoutUser } from "@/services/auth.service";
+import { logoutUser } from "@/services/auth/auth.service";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";

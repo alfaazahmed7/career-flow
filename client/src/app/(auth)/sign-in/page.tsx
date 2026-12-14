@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from 'framer-motion';
-import { loginUser } from "@/services/auth.service";
-import { FiZap, FiCheck, FiEye, FiEyeOff, FiArrowRight } from "react-icons/fi";
-import { FcGoogle } from "react-icons/fc";
-import Image from "next/image";
 import { ThemeToggle } from "@/components/shared/navbar/theme-toggle";
 import { validateEmail } from "@/lib/auth-validation";
+import { loginUser } from "@/services/auth/auth.service";
+import { motion } from 'framer-motion';
+import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { FcGoogle } from "react-icons/fc";
+import { FiArrowRight, FiCheck, FiEye, FiEyeOff, FiZap } from "react-icons/fi";
 import { toast } from "react-toastify";
 
 export function SignInPage() {

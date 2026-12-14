@@ -1,5 +1,4 @@
-import { getMe } from '@/services/auth.server.service';
-import React from 'react';
+import { getMe } from '@/services/auth/auth.server.service';
 
 const experiment = async () => {
     const user = await getMe();

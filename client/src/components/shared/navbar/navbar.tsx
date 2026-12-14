@@ -1,6 +1,6 @@
+import { getMe } from "@/services/auth/auth.server.service";
 import { Suspense } from "react";
-import { NavbarUser, NavbarClient } from "./navbar-client";
-import { getMe } from "@/services/auth.server.service";
+import { NavbarClient, NavbarUser } from "./navbar-client";
 import NavbarSkeleton from "./navbar-skeletion";
 
 async function NavbarContent() {
