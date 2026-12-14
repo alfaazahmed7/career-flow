@@ -1,6 +1,6 @@
 import { apiRequest } from "@/lib/apiRequest";
 import { getToken } from "@/lib/getToken";
-import { CreateApplicationData, CreateApplicationResponse } from "@/types/application.type";
+import { CreateApplicationData, CreateApplicationResponse, getApplicationsByIdResponse } from "@/types/application.type";
 
 export const createApplication = async (applicationData: CreateApplicationData): Promise<CreateApplicationResponse> => {
     const token = await getToken();
@@ -11,5 +11,15 @@ export const createApplication = async (applicationData: CreateApplicationData):
             authorization: `Bearer ${token}`
         },
         body: applicationData
+    });
+}
+
+export const getApplicationsById = async (): Promise<getApplicationsByIdResponse> => {
+    const token = await getToken();
+
+    return apiRequest<getApplicationsByIdResponse>('/api/applications/my-applications', {
+        headers: {
+            authorization: `Bearer ${token}`
+        }
     });
 }

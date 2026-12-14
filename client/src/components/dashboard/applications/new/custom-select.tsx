@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { IconType } from "react-icons";
-import { FiChevronDown, FiCheck } from "react-icons/fi";
+import { FiCheck, FiChevronDown } from "react-icons/fi";
 import { ApplicationOption } from "./application-options";
 
 type CustomSelectProps = {
   id: string;
-  label: string;
+  label?: string;
   placeholder: string;
   options: ApplicationOption[];
   value: string;
@@ -61,9 +61,15 @@ export function CustomSelect({
 
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium">
-        {label}
-      </label>
+      {label ? (
+        <label htmlFor={id} className="mb-1.5 block text-sm font-medium">
+          {label}
+        </label>
+      ) : (
+        <label htmlFor={id} className="sr-only">
+          {placeholder}
+        </label>
+      )}
       <div ref={wrapperRef} className="relative">
         <button
           id={id}
@@ -72,9 +78,8 @@ export function CustomSelect({
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-invalid={error ? "true" : "false"}
-          className={`flex w-full items-center justify-between gap-2 rounded-xl border bg-transparent px-4 py-2.5 text-left text-sm shadow-sm transition-colors hover:bg-black/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-white/10 dark:hover:bg-white/5 ${
-            error ? "border-red-500" : "border-black/10"
-          }`}
+          className={`flex w-full items-center justify-between gap-2 rounded-xl border bg-transparent px-4 py-2.5 text-left text-sm shadow-sm transition-colors hover:bg-black/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-white/10 dark:hover:bg-white/5 ${error ? "border-red-500" : "border-black/10"
+            }`}
         >
           <span className="flex min-w-0 items-center gap-2">
             {LeftIcon && !selected && (
@@ -117,9 +122,8 @@ export function CustomSelect({
                     key={option.value}
                     role="option"
                     aria-selected={isSelected}
-                    className={`flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-black/5 dark:hover:bg-white/10 ${
-                      isSelected ? "bg-indigo-600/10" : ""
-                    }`}
+                    className={`flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-black/5 dark:hover:bg-white/10 ${isSelected ? "bg-indigo-600/10" : ""
+                      }`}
                     onClick={() => handleSelect(option.value)}
                   >
                     {option.icon ? (

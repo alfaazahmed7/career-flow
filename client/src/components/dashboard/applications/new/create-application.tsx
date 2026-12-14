@@ -1,25 +1,25 @@
 "use client";
 
+import { createApplicationAction } from "@/app/dashboard/applications/new/actions";
+import {
+  jobTypeOptions,
+  statusOptions,
+  workplaceTypeOptions,
+} from "@/components/dashboard/applications/new/application-options";
+import { CreateApplicationData } from "@/types/application.type";
+import { motion } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { motion } from "framer-motion";
 import {
   FiArrowLeft,
   FiBriefcase,
-  FiHome,
   FiCalendar,
+  FiHome,
   FiLink,
   FiPlus,
 } from "react-icons/fi";
-import { CreateApplicationData } from "@/types/application.type";
-import { createApplicationAction } from "@/app/dashboard/applications/new/actions";
-import { CustomSelect } from "@/components/applications/custom-select";
-import {
-  jobTypeOptions,
-  workplaceTypeOptions,
-  statusOptions,
-} from "@/components/applications/application-options";
+import { CustomSelect } from "./custom-select";
 
 function todayLocalDate() {
   const d = new Date();
