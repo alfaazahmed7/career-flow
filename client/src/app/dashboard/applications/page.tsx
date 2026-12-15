@@ -1,19 +1,32 @@
 import { getApplicationsById } from "@/services/application/application.server.service";
-import { Application } from "@/types/application.type";
+import { Application, ApplicationPageProps } from "@/types/application.type";
 import Link from "next/link";
 import { FiAlertCircle, FiPlus } from "react-icons/fi";
 import { ApplicationsToolbar } from "@/components/dashboard/applications/applications-toolbar";
 import { ApplicationsTable } from "@/components/dashboard/applications/applications-table";
 import { ApplicationsPagination } from "@/components/dashboard/applications/applications-pagination";
 
-export default async function Page() {
+export default async function ApplicationPage({ searchParams }: ApplicationPageProps) {
+  const params = await searchParams;
+  const queryString = new URLSearchParams(params as Record<string, string>).toString();
+
   let applications: Application[] = [];
+  let pagination = {
+    currentPage: 1,
+    pageSize: 10,
+    totalApplications: 0,
+    totalPages: 0,
+    hasNextPage: false,
+    hasPreviousPage: false,
+  };
+
   let errorMessage = "";
 
   try {
-    const response = await getApplicationsById();
+    const response = await getApplicationsById(queryString);
     if (response.success) {
-      applications = response.applications ?? [];
+      applications = response.userApplications ?? [];
+      pagination = response.pagination ?? pagination;
     } else {
       errorMessage = response.message || "Could not load applications.";
     }
@@ -68,8 +81,16 @@ export default async function Page() {
           <>
             <div className="border-t border-black/10 dark:border-white/10" />
             <ApplicationsTable applications={applications} />
+            
             <div className="border-t border-black/10 dark:border-white/10" />
-            <ApplicationsPagination total={applications.length} />
+            <ApplicationsPagination
+              currentPage={pagination.currentPage}
+              pageSize={pagination.pageSize}
+              totalApplications={pagination.totalApplications}
+              totalPages={pagination.totalPages}
+              hasNextPage={pagination.hasNextPage}
+              hasPreviousPage={pagination.hasPreviousPage}
+            />
           </>
         )}
       </div>

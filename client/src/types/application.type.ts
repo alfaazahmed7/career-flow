@@ -37,5 +37,20 @@ export interface CreateApplicationResponse {
 export interface getApplicationsByIdResponse {
     success: boolean,
     message: string,
-    applications: Application[]
+    userApplications: Application[],
+    pagination: {
+        currentPage: number;
+        pageSize: number;
+        totalApplications: number;
+        totalPages: number;
+        hasNextPage: boolean;
+        hasPreviousPage: boolean;
+    }
+}
+
+export interface ApplicationPageProps {
+    searchParams: Promise<{
+        q?: string,
+        sort?: string
+    }>
 }

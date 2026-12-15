@@ -14,10 +14,10 @@ export const createApplication = async (applicationData: CreateApplicationData):
     });
 }
 
-export const getApplicationsById = async (): Promise<getApplicationsByIdResponse> => {
+export const getApplicationsById = async (query: string): Promise<getApplicationsByIdResponse> => {
     const token = await getToken();
 
-    return apiRequest<getApplicationsByIdResponse>('/api/applications/my-applications', {
+    return apiRequest<getApplicationsByIdResponse>(`/api/applications/my-applications?${query}`, {
         headers: {
             authorization: `Bearer ${token}`
         }

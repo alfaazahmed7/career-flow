@@ -15,3 +15,15 @@ example:
 const username = null;
 const result = username ?? "Guest";
 console.log(result); // "Guest"
+
+5. TypeScript as keyword
+as in TypeScript is called a Type Assertion.
+It tells TypeScript to treat a value as a particular type.
+
+6. JavaScript trim()
+trim() in JavaScript is a string method that removes whitespace from the beginning and end of a string.
+
+example:
+const name = "   Alfaaz Ahmed   ";
+console.log(name.trim());
+// Output: "Alfaaz Ahmed"
