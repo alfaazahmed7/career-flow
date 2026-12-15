@@ -90,7 +90,7 @@ export function DashboardSidebar() {
     return (
         <>
             {/* Mobile header */}
-            <header className="flex h-16 shrink-0 items-center gap-3 rounded-2xl border border-black/10 px-4 shadow-sm dark:border-white/10 md:hidden">
+            <header className="flex h-16 shrink-0 items-center gap-3 rounded-2xl border border-black/10 bg-white/70 px-4 shadow-sm dark:border-white/10 dark:bg-[#131820] md:hidden">
                 <button
                     type="button"
                     onClick={() => setIsOpen(true)}
@@ -116,7 +116,7 @@ export function DashboardSidebar() {
                             onClick={() => setIsOpen(false)}
                         />
                         <motion.aside
-                            className="fixed inset-y-0 left-0 z-50 flex w-2/3 max-w-sm flex-col border-r border-black/10 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0e1117] md:hidden"
+                            className="fixed inset-y-0 left-0 z-50 flex w-2/3 max-w-sm flex-col border-r border-black/10 bg-white/80 shadow-2xl dark:border-white/10 dark:bg-[#131820] md:hidden"
                             initial={{ x: "-100%" }}
                             animate={{ x: 0 }}
                             exit={{ x: "-100%" }}
@@ -172,7 +172,7 @@ export function DashboardSidebar() {
 
             {/* Desktop sidebar */}
             <aside
-                className={`hidden md:flex h-full shrink-0 flex-col overflow-hidden rounded-2xl border border-black/10 shadow-sm dark:border-white/10 transition-[width] duration-300 ease-in-out ${collapsed ? "w-[72px]" : "w-64"
+                className={`hidden md:flex h-full shrink-0 flex-col overflow-hidden rounded-2xl border border-black/10 bg-white/70 shadow-sm dark:border-white/10 dark:bg-[#131820] transition-[width] duration-300 ease-in-out ${collapsed ? "w-[72px]" : "w-64"
                     }`}
             >
                 <div

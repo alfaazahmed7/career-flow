@@ -46,7 +46,7 @@ export default async function Page() {
         </Link>
       </div>
 
-      <div className="rounded-2xl border border-black/10 bg-black/[0.02] shadow-sm dark:border-white/10 dark:bg-white/[0.03]">
+      <div className="rounded-2xl border border-black/10 bg-white/60 shadow-sm dark:border-white/10 dark:bg-[#151a23]">
         <ApplicationsToolbar />
         {errorMessage ? (
           <>

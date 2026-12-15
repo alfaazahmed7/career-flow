@@ -192,7 +192,7 @@ export function CreateApplication() {
       <form
         noValidate
         onSubmit={handleSubmit}
-        className="max-w-full rounded-2xl border border-black/10 bg-black/[0.02] p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.03] sm:p-8"
+        className="max-w-full rounded-2xl border border-black/10 bg-white/60 p-5 shadow-sm dark:border-white/10 dark:bg-[#151a23] sm:p-8"
       >
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <div>

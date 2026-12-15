@@ -113,7 +113,7 @@ export function CustomSelect({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.15 }}
-              className="absolute left-0 right-0 top-full z-30 mt-2 max-h-64 overflow-y-auto rounded-xl border border-black/10 bg-white p-1.5 shadow-xl shadow-black/10 dark:border-white/10 dark:bg-[#141922] dark:shadow-black/40"
+              className="absolute left-0 right-0 top-full z-30 mt-2 max-h-64 overflow-y-auto rounded-xl border border-black/10 bg-white p-1.5 shadow-xl shadow-black/10 dark:border-white/10 dark:bg-[#1a1f29] dark:shadow-black/40"
             >
               {options.map((option) => {
                 const isSelected = option.value === value;

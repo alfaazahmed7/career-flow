@@ -10,7 +10,7 @@ export default function Page() {
         {Array.from({ length: 30 }).map((_, i) => (
           <div
             key={i}
-            className="rounded-lg border border-black/10 p-3 text-sm dark:border-white/10"
+            className="rounded-lg border border-black/10 bg-white/60 p-3 text-sm dark:border-white/10 dark:bg-[#151a23]"
           >
             Row {i + 1}
           </div>

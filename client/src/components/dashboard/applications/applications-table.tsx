@@ -96,7 +96,7 @@ export function ApplicationsTable({ applications }: { applications: Application[
       <div className="hidden md:block overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="bg-black/[0.02] dark:bg-white/[0.03]">
+            <tr className="bg-black/[0.03] dark:bg-white/[0.05]">
               <th className="px-5 py-3 align-middle text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Job Title</th>
               <th className="px-5 py-3 align-middle text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Company</th>
               <th className="px-5 py-3 align-middle text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Job Type</th>
