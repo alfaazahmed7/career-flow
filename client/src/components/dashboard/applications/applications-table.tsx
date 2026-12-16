@@ -1,6 +1,11 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence } from "framer-motion";
 import { Application } from "@/types/application.type";
 import { jobTypeOptions, statusOptions } from "@/components/dashboard/applications/new/application-options";
+import { ApplicationDetailsModal } from "@/components/dashboard/applications/application-details-modal";
 import { FiBriefcase, FiEye, FiEdit2, FiTrash2, FiPlus } from "react-icons/fi";
 
 function formatDate(date: string) {
@@ -37,11 +42,12 @@ function StatusBadge({ value }: { value: string }) {
   );
 }
 
-function ActionButtons() {
+function ActionButtons({ onView }: { onView: () => void }) {
   return (
     <div className="flex items-center justify-end gap-1">
       <button
         type="button"
+        onClick={onView}
         title="View details"
         aria-label="View details"
         className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-black/5 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
@@ -64,12 +70,14 @@ function ActionButtons() {
       >
         <FiTrash2 className="h-4 w-4" />
       </button>
-      {/* TODO: wire up view/edit/delete actions later */}
+      {/* TODO: wire up edit/delete actions later */}
     </div>
   );
 }
 
 export function ApplicationsTable({ applications }: { applications: Application[] }) {
+  const [selectedApplication, setSelectedApplication] = useState<Application | null>(null);
+
   if (applications.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center gap-3 py-16 text-center">
@@ -131,7 +139,7 @@ export function ApplicationsTable({ applications }: { applications: Application[
                   <StatusBadge value={application.current_status} />
                 </td>
                 <td className="px-5 py-4 align-middle">
-                  <ActionButtons />
+                  <ActionButtons onView={() => setSelectedApplication(application)} />
                 </td>
               </tr>
             ))}
@@ -159,11 +167,20 @@ export function ApplicationsTable({ applications }: { applications: Application[
               <span className="text-xs text-neutral-600 dark:text-neutral-400">{formatDate(application.date)}</span>
             </div>
             <div className="mt-3 flex justify-end">
-              <ActionButtons />
+              <ActionButtons onView={() => setSelectedApplication(application)} />
             </div>
           </div>
         ))}
       </div>
+
+      <AnimatePresence>
+        {selectedApplication && (
+          <ApplicationDetailsModal
+            application={selectedApplication}
+            onClose={() => setSelectedApplication(null)}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 }
