@@ -1,16 +1,29 @@
 import { and, asc, count, desc, eq, ilike, or } from "drizzle-orm";
 import { db } from "../config/db.js";
 import { applications } from "../drizzle/schema.js";
-import { createApplicationServiceData } from "../types/application.type.js";
+import { createApplicationServiceData, UpdateApplicationInput } from "../types/application.type.js";
 
 export const createApplicationService = async (userId: string, applicationData: createApplicationServiceData) => {
-
     const result = await db.insert(applications)
         .values({
             ...applicationData,
             user_id: userId
         })
         .returning();
+
+    const application = result[0];
+    return application;
+}
+
+export const getApplicationByIdService = async (userId: string, applicationId: string) => {
+    const result = await db.select()
+        .from(applications)
+        .where(
+            and(
+                eq(applications.user_id, userId),
+                eq(applications.id, applicationId)
+            )
+        );
 
     const application = result[0];
     return application;
@@ -45,17 +58,19 @@ export const getApplicationsByIdService = async (
     // sorting columns
     const sortColumns = {
         created_at: applications.created_at,
+        updated_at: applications.updated_at,
         title: applications.title,
-        cmppany_name: applications.company_name
-    }
+        company_name: applications.company_name,
+    };
 
-    const sortColumn = sortColumns[sortBy as keyof typeof sortColumns] ??
-        applications.created_at;
+    const sortColumn =
+        sortColumns[sortBy as keyof typeof sortColumns] ??
+        applications.updated_at;
 
-    // sort direction
-    const sortDirection = orderBy === 'ASC'
-        ? asc(sortColumn)
-        : desc(sortColumn);
+    const sortDirection =
+        orderBy?.toUpperCase() === "ASC"
+            ? asc(sortColumn)
+            : desc(sortColumn);
 
     // where condition
     const whereCondition = and(...conditions);
@@ -92,3 +107,27 @@ export const getApplicationsByIdService = async (
         }
     }
 }
+
+export const updateApplicationService = async (
+    applicationId: string,
+    userId: string,
+    data: UpdateApplicationInput
+) => {
+    const result = await db
+        .update(applications)
+        .set({
+            ...data,
+            updated_at: new Date(),
+        })
+        .where(
+            and(
+                eq(applications.id, applicationId),
+                eq(applications.user_id, userId)
+            )
+        )
+        .returning();
+
+    // The update is scoped to the authenticated user, so a missing or
+    // unauthorized application results in no row.
+    return result[0] ?? null;
+};

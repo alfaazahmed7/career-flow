@@ -1,6 +1,6 @@
 import { apiRequest } from "@/lib/apiRequest";
 import { getToken } from "@/lib/getToken";
-import { CreateApplicationData, CreateApplicationResponse, getApplicationsByIdResponse } from "@/types/application.type";
+import { CreateApplicationData, CreateApplicationResponse, getApplicationsByIdResponse, GetApplicationByIdResponse, UpdateApplicationData, UpdateApplicationResponse } from "@/types/application.type";
 
 export const createApplication = async (applicationData: CreateApplicationData): Promise<CreateApplicationResponse> => {
     const token = await getToken();
@@ -14,6 +14,18 @@ export const createApplication = async (applicationData: CreateApplicationData):
     });
 }
 
+export const getApplicationById = async (
+    applicationId: string
+): Promise<GetApplicationByIdResponse> => {
+    const token = await getToken();
+
+    return apiRequest<GetApplicationByIdResponse>(`/api/applications/${applicationId}`, {
+        headers: {
+            authorization: `Bearer ${token}`
+        }
+    });
+}
+
 export const getApplicationsById = async (query: string): Promise<getApplicationsByIdResponse> => {
     const token = await getToken();
 
@@ -21,5 +33,20 @@ export const getApplicationsById = async (query: string): Promise<getApplication
         headers: {
             authorization: `Bearer ${token}`
         }
+    });
+}
+
+export const updateApplication = async (
+    applicationId: string,
+    applicationData: UpdateApplicationData
+): Promise<UpdateApplicationResponse> => {
+    const token = await getToken();
+
+    return apiRequest(`/api/applications/${applicationId}/edit`, {
+        method: 'PATCH',
+        headers: {
+            authorization: `Bearer ${token}`
+        },
+        body: applicationData
     });
 }

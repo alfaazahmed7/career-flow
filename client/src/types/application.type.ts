@@ -54,3 +54,13 @@ export interface ApplicationPageProps {
         sort?: string
     }>
 }
+
+export interface UpdateApplicationData extends Partial<CreateApplicationData> { };
+
+export type UpdateApplicationResponse = CreateApplicationResponse;
+
+export interface GetApplicationByIdResponse {
+    success: boolean,
+    message: string,
+    application: Application
+}

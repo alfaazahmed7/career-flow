@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { IconType } from "react-icons";
 import { FiCheck, FiChevronDown } from "react-icons/fi";
-import { ApplicationOption } from "./application-options";
+import { ApplicationOption } from "@/components/dashboard/applications/new/application-options";
 
 type CustomSelectProps = {
   id: string;
@@ -152,3 +152,4 @@ export function CustomSelect({
     </div>
   );
 }
+

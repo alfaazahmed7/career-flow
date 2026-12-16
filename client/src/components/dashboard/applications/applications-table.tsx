@@ -42,7 +42,7 @@ function StatusBadge({ value }: { value: string }) {
   );
 }
 
-function ActionButtons({ onView }: { onView: () => void }) {
+function ActionButtons({ onView, applicationId }: { onView: () => void, applicationId: string }) {
   return (
     <div className="flex items-center justify-end gap-1">
       <button
@@ -54,14 +54,16 @@ function ActionButtons({ onView }: { onView: () => void }) {
       >
         <FiEye className="h-4 w-4" />
       </button>
-      <button
-        type="button"
-        title="Edit"
-        aria-label="Edit"
-        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-black/5 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-      >
-        <FiEdit2 className="h-4 w-4" />
-      </button>
+      <Link href={`/dashboard/applications/${applicationId}`} >
+        <button
+          type="button"
+          title="Edit"
+          aria-label="Edit"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-black/5 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          <FiEdit2 className="h-4 w-4" />
+        </button>
+      </Link>
       <button
         type="button"
         title="Delete"
@@ -70,8 +72,7 @@ function ActionButtons({ onView }: { onView: () => void }) {
       >
         <FiTrash2 className="h-4 w-4" />
       </button>
-      {/* TODO: wire up edit/delete actions later */}
-    </div>
+      </div>
   );
 }
 
@@ -139,7 +140,10 @@ export function ApplicationsTable({ applications }: { applications: Application[
                   <StatusBadge value={application.current_status} />
                 </td>
                 <td className="px-5 py-4 align-middle">
-                  <ActionButtons onView={() => setSelectedApplication(application)} />
+                  <ActionButtons
+                    onView={() => setSelectedApplication(application)}
+                    applicationId={application.id}
+                  />
                 </td>
               </tr>
             ))}
@@ -167,7 +171,10 @@ export function ApplicationsTable({ applications }: { applications: Application[
               <span className="text-xs text-neutral-600 dark:text-neutral-400">{formatDate(application.date)}</span>
             </div>
             <div className="mt-3 flex justify-end">
-              <ActionButtons onView={() => setSelectedApplication(application)} />
+              <ActionButtons
+                onView={() => setSelectedApplication(application)}
+                applicationId={application.id}
+              />
             </div>
           </div>
         ))}

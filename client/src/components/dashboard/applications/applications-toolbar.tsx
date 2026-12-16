@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { FiSearch, FiArrowDown } from "react-icons/fi";
-import { CustomSelect } from "@/components/dashboard/applications/new/custom-select";
 import { ApplicationOption } from "@/components/dashboard/applications/new/application-options";
 import { useRouter, useSearchParams } from "next/navigation";
+import { CustomSelect } from "@/components/ui/custom-select";
 
 const sortOptions: ApplicationOption[] = [
   { value: "created_at-DESC", label: "Newest first" },

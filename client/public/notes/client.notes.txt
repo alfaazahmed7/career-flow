@@ -27,3 +27,89 @@ example:
 const name = "   Alfaaz Ahmed   ";
 console.log(name.trim());
 // Output: "Alfaaz Ahmed"
+
+7. Next.js params
+in Next.js, params is used to access dynamic route values such as id or slug from the URL.
+
+example:
+type Props = {
+    params: Promise<{
+        id: string;
+    }>;
+};
+
+const ApplicationDetailsPage = async ({ params }: Props) => {
+
+    const { id } = await params;
+
+    return (
+        <div>
+            <h1>Application Details</h1>
+            <p>Application ID: {id}</p>
+        </div>
+    );
+};
+
+export default ApplicationDetailsPage;
+
+8. 
+- interface → for defining object shapes and extending other interfaces.
+- type → more flexible; supports typeof, unions, intersections, utility types, etc.
+
+9. JavaScript spread operator
+The spread operator (...) takes the properties from an object and copies them into another object.
+
+example:
+const user = {
+  name: "Alfaaz",
+  age: 22,
+};
+
+const updatedUser = {
+  ...user,
+  country: "Bangladesh",
+};
+
+console.log(updatedUser);
+
+//
+{
+  name: "Alfaaz",
+  age: 22,
+  country: "Bangladesh"
+}
+
+10. TypeScript extends
+TypeScript extends allows one interface to inherit the properties of another interface.
+
+example:
+interface User {
+    name: string;
+    email: string;
+}
+
+interface Admin extends User {
+    role: string;
+}
+
+interface Admin {
+    name: string;
+    email: string;
+    role: string;
+}
+
+11. TypeScript partial
+Partial<T> is a built-in TypeScript utility type that makes every property optional.
+
+example:
+export interface CreateApplicationData {
+    title: string;
+    company_name: string;
+    job_type: JobType;
+    workplace_type: WorkplaceType;
+    current_status: ApplicationStatus;
+    date: string;
+    url?: string;
+}
+
+export type UpdateApplicationData = Partial<CreateApplicationData>;

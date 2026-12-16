@@ -6,6 +6,7 @@ import {
   statusOptions,
   workplaceTypeOptions,
 } from "@/components/dashboard/applications/new/application-options";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { CreateApplicationData } from "@/types/application.type";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -19,7 +20,6 @@ import {
   FiLink,
   FiPlus,
 } from "react-icons/fi";
-import { CustomSelect } from "./custom-select";
 
 function todayLocalDate() {
   const d = new Date();

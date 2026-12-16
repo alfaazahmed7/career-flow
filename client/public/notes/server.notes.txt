@@ -4,7 +4,3 @@
 Type	Meaning	Used for
 $inferSelect	Infer the SELECT type	Reading data from database
 $inferInsert	Infer the INSERT type	Inserting data into database
-
-3. 
-- interface → for defining object shapes and extending other interfaces.
-- type → more flexible; supports typeof, unions, intersections, utility types, etc.

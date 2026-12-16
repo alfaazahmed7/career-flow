@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from "express";
-import { createApplicationService, getApplicationsByIdService } from "../services/application.service.js";
+import { createApplicationService, getApplicationsByIdService, getApplicationByIdService, updateApplicationService } from "../services/application.service.js";
 import AppError from "../utils/AppError.js";
+import { UpdateApplicationInput } from "../types/application.type.js";
 
 export const createApplication = async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -14,6 +15,38 @@ export const createApplication = async (req: Request, res: Response, next: NextF
         return res.status(201).json({
             success: true,
             message: 'Application created successfully',
+            application
+        });
+    }
+    catch (error) {
+        next(error);
+    }
+}
+
+export const getApplicationById = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const userId = req.user?.id;
+        if (!userId) {
+            throw new AppError('Invalid session', 401);
+        }
+
+        const { applicationId } = req.params;
+        if (!applicationId || typeof applicationId !== "string") {
+            throw new AppError("Invalid application ID.", 400);
+        }
+
+        const application = await getApplicationByIdService(userId, applicationId);
+        if (!application) {
+            throw new AppError("Application not found.", 404);
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Application retrieved successfully",
             application
         });
     }
@@ -76,3 +109,71 @@ export const getApplicationsById = async (req: Request, res: Response, next: Nex
         next(error);
     }
 }
+
+export const updateApplication = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const userId = req.user?.id;
+        const applicationId = req.params.applicationId;
+        const data = req.body as UpdateApplicationInput;
+
+        if (!userId) {
+            throw new AppError("Invalid session.", 401);
+        }
+
+        if (!applicationId || typeof applicationId !== "string") {
+            throw new AppError("Invalid application ID.", 400);
+        }
+
+        if (!data || typeof data !== "object" || Array.isArray(data)) {
+            throw new AppError("Invalid request body.", 400);
+        }
+
+        const allowedFields = [
+            "title",
+            "company_name",
+            "job_type",
+            "workplace_type",
+            "current_status",
+            "url",
+            "date",
+        ];
+
+        const filteredData = Object.fromEntries(
+            Object.entries(data).filter(([key]) =>
+                allowedFields.includes(key)
+            )
+        ) as UpdateApplicationInput;
+
+        if (Object.keys(filteredData).length === 0) {
+            throw new AppError("At least one valid field is required.", 400);
+        }
+
+        const updatedData = {
+            ...filteredData,
+            date: filteredData.date
+                ? new Date(filteredData.date)
+                : undefined,
+        };
+
+        const updatedApplication = await updateApplicationService(
+            applicationId,
+            userId,
+            updatedData
+        );
+
+        if (!updatedApplication) {
+            throw new AppError("Application not found.", 404);
+        }
+        return res.status(200).json({
+            success: true,
+            message: "Application updated successfully.",
+            application: updatedApplication,
+        });
+    } catch (error) {
+        next(error);
+    }
+};
