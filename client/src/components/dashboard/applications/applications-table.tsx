@@ -54,7 +54,7 @@ function ActionButtons({ onView, applicationId }: { onView: () => void, applicat
       >
         <FiEye className="h-4 w-4" />
       </button>
-      <Link href={`/dashboard/applications/${applicationId}`} >
+      <Link href={`/dashboard/applications/${[applicationId]}/edit`} >
         <button
           type="button"
           title="Edit"

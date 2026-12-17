@@ -1,6 +1,6 @@
 import { apiRequest } from "@/lib/apiRequest";
 import { getToken } from "@/lib/getToken";
-import { CreateApplicationData, CreateApplicationResponse, getApplicationsByIdResponse, GetApplicationByIdResponse, UpdateApplicationData, UpdateApplicationResponse } from "@/types/application.type";
+import { CreateApplicationData, CreateApplicationResponse, GetApplicationByIdResponse, getMyApplicationsResponse, UpdateApplicationData, UpdateApplicationResponse } from "@/types/application.type";
 
 export const createApplication = async (applicationData: CreateApplicationData): Promise<CreateApplicationResponse> => {
     const token = await getToken();
@@ -14,9 +14,7 @@ export const createApplication = async (applicationData: CreateApplicationData):
     });
 }
 
-export const getApplicationById = async (
-    applicationId: string
-): Promise<GetApplicationByIdResponse> => {
+export const getApplicationById = async (applicationId: string): Promise<GetApplicationByIdResponse> => {
     const token = await getToken();
 
     return apiRequest<GetApplicationByIdResponse>(`/api/applications/${applicationId}`, {
@@ -26,10 +24,10 @@ export const getApplicationById = async (
     });
 }
 
-export const getApplicationsById = async (query: string): Promise<getApplicationsByIdResponse> => {
+export const getMyApplications = async (query: string): Promise<getMyApplicationsResponse> => {
     const token = await getToken();
 
-    return apiRequest<getApplicationsByIdResponse>(`/api/applications/my-applications?${query}`, {
+    return apiRequest<getMyApplicationsResponse>(`/api/applications/my-applications?${query}`, {
         headers: {
             authorization: `Bearer ${token}`
         }

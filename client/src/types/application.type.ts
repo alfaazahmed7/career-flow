@@ -34,7 +34,7 @@ export interface CreateApplicationResponse {
     application: Application
 }
 
-export interface getApplicationsByIdResponse {
+export interface getMyApplicationsResponse {
     success: boolean,
     message: string,
     userApplications: Application[],

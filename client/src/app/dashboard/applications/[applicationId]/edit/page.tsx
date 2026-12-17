@@ -16,7 +16,7 @@ export default async function ApplicationEditPage({ params }: Props) {
 
   try {
     const response = await getApplicationById(applicationId);
-    if (response.success && response.application) {
+    if (response.success) {
       application = response.application;
     } else {
       loadError = response.message || "Could not load application.";
@@ -25,6 +25,7 @@ export default async function ApplicationEditPage({ params }: Props) {
     loadError =
       error instanceof Error ? error.message : "Could not load application.";
   }
+  console.log(application, 'application');
 
   return (
     <div className="space-y-6">

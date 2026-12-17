@@ -29,7 +29,7 @@ export const getApplicationByIdService = async (userId: string, applicationId: s
     return application;
 }
 
-export const getApplicationsByIdService = async (
+export const getMyApplicationsService = async (
     userId: string,
     search: string,
     sortBy: string,
@@ -127,7 +127,6 @@ export const updateApplicationService = async (
         )
         .returning();
 
-    // The update is scoped to the authenticated user, so a missing or
-    // unauthorized application results in no row.
-    return result[0] ?? null;
+    const updatedApplication = result[0];
+    return updatedApplication;
 };

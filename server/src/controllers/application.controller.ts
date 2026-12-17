@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
-import { createApplicationService, getApplicationsByIdService, getApplicationByIdService, updateApplicationService } from "../services/application.service.js";
-import AppError from "../utils/AppError.js";
+import { createApplicationService, getApplicationByIdService, getMyApplicationsService, updateApplicationService } from "../services/application.service.js";
 import { UpdateApplicationInput } from "../types/application.type.js";
+import AppError from "../utils/AppError.js";
 
 export const createApplication = async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -55,13 +55,13 @@ export const getApplicationById = async (
     }
 }
 
-export const getApplicationsById = async (req: Request, res: Response, next: NextFunction) => {
+export const getMyApplications = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { q, sort, order, page, limit } = req.query;
 
         // type checking
         const search = typeof q === 'string' ? q.trim() : '';
-        const sortBy = typeof sort === 'string' ? sort : 'created_at';
+        const sortBy = typeof sort === 'string' ? sort : 'updated_at';
         const orderBy = typeof order === 'string' &&
             order.toUpperCase() === 'ASC'
             ? 'ASC'
@@ -90,7 +90,7 @@ export const getApplicationsById = async (req: Request, res: Response, next: Nex
             throw new AppError('Invalid session', 401);
         }
 
-        const applications = await getApplicationsByIdService(
+        const applications = await getMyApplicationsService(
             userId,
             search,
             sortBy,

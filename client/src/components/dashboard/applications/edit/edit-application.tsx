@@ -1,6 +1,6 @@
 "use client";
 
-import { updateApplicationAction } from "@/app/dashboard/applications/[applicationId]/actions";
+import { updateApplicationAction } from "@/app/dashboard/applications/[applicationId]/edit/actions";
 import {
   jobTypeOptions,
   statusOptions,

@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { CustomSelect } from "@/components/ui/custom-select";
 
 const sortOptions: ApplicationOption[] = [
-  { value: "created_at-DESC", label: "Newest first" },
+  { value: "updated_at-DESC", label: "Newest first" },
   { value: "created_at-ASC", label: "Oldest first" },
   { value: "title-ASC", label: "Job title (A-Z)" },
   { value: "company_name-ASC", label: "Company (A-Z)" },
@@ -21,7 +21,7 @@ export function ApplicationsToolbar() {
   const activeSort =
     searchParams.get("sort") && searchParams.get("order")
       ? `${searchParams.get("sort")}-${searchParams.get("order")}`
-      : "created_at-DESC";
+      : "updated_at-DESC";
 
   const updateSort = (value: string) => {
     const current = new URLSearchParams(searchParams.toString());
