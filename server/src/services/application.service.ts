@@ -130,3 +130,17 @@ export const updateApplicationService = async (
     const updatedApplication = result[0];
     return updatedApplication;
 };
+
+export const deleteApplicationService = async (userId: string, applicationId: string) => {
+    const result = await db.delete(applications)
+        .where(
+            and(
+                eq(applications.user_id, userId),
+                eq(applications.id, applicationId)
+            )
+        ).returning({ id: applications.id });
+
+    const deletedApplication = result[0];
+    console.log(deletedApplication, 'deletedApplication');
+    return deletedApplication;
+}

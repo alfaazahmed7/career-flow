@@ -64,3 +64,9 @@ export interface GetApplicationByIdResponse {
     message: string,
     application: Application
 }
+
+export interface DeleteApplicationResponse {
+    success: boolean,
+    message: string,
+    applicationId: string
+}

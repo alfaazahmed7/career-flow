@@ -1,6 +1,6 @@
 import { apiRequest } from "@/lib/apiRequest";
 import { getToken } from "@/lib/getToken";
-import { CreateApplicationData, CreateApplicationResponse, GetApplicationByIdResponse, getMyApplicationsResponse, UpdateApplicationData, UpdateApplicationResponse } from "@/types/application.type";
+import { CreateApplicationData, CreateApplicationResponse, DeleteApplicationResponse, GetApplicationByIdResponse, getMyApplicationsResponse, UpdateApplicationData, UpdateApplicationResponse } from "@/types/application.type";
 
 export const createApplication = async (applicationData: CreateApplicationData): Promise<CreateApplicationResponse> => {
     const token = await getToken();
@@ -46,5 +46,16 @@ export const updateApplication = async (
             authorization: `Bearer ${token}`
         },
         body: applicationData
+    });
+}
+
+export const deleteApplication = async (applicationId: string): Promise<DeleteApplicationResponse> => {
+    const token = await getToken();
+
+    return apiRequest(`/api/applications/${applicationId}/delete`, {
+        method: 'DELETE',
+        headers: {
+            authorization: `Bearer ${token}`
+        }
     });
 }

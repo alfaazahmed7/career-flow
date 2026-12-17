@@ -2,6 +2,7 @@
 import { ApplicationsPagination } from "@/components/dashboard/applications/applications-pagination";
 import { ApplicationsTable } from "@/components/dashboard/applications/applications-table";
 import { ApplicationsToolbar } from "@/components/dashboard/applications/applications-toolbar";
+import { deleteApplicationAction } from "@/app/dashboard/applications/actions";
 import { getMyApplications } from "@/services/application/application.server.service";
 import { Application, ApplicationPageProps } from "@/types/application.type";
 import Link from "next/link";
@@ -10,6 +11,7 @@ import { FiAlertCircle, FiPlus } from "react-icons/fi";
 export default async function ApplicationsContent({ searchParams }: ApplicationPageProps) {
     const params = await searchParams;
     const queryString = new URLSearchParams(params as Record<string, string>).toString();
+    console.log(params, queryString, 'ddd');
 
     let applications: Application[] = [];
 
@@ -26,6 +28,7 @@ export default async function ApplicationsContent({ searchParams }: ApplicationP
 
     try {
         const response = await getMyApplications(queryString);
+        console.log(response, 'response');
 
         if (response.success) {
             applications = response.userApplications ?? [];
@@ -96,7 +99,7 @@ export default async function ApplicationsContent({ searchParams }: ApplicationP
                 ) : (
                     <>
                         <div className="border-t border-black/10 dark:border-white/10" />
-                        <ApplicationsTable applications={applications} />
+                        <ApplicationsTable applications={applications} onDelete={deleteApplicationAction} />
 
                         <div className="border-t border-black/10 dark:border-white/10" />
                         <ApplicationsPagination

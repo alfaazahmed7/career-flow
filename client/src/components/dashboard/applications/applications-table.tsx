@@ -1,11 +1,13 @@
 "use client";
 
+import { toast } from "react-toastify";
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence } from "framer-motion";
 import { Application } from "@/types/application.type";
 import { jobTypeOptions, statusOptions } from "@/components/dashboard/applications/new/application-options";
 import { ApplicationDetailsModal } from "@/components/dashboard/applications/application-details-modal";
+import { ApplicationDeleteModal } from "@/components/dashboard/applications/application-delete-modal";
 import { FiBriefcase, FiEye, FiEdit2, FiTrash2, FiPlus } from "react-icons/fi";
 
 function formatDate(date: string) {
@@ -42,7 +44,7 @@ function StatusBadge({ value }: { value: string }) {
   );
 }
 
-function ActionButtons({ onView, applicationId }: { onView: () => void, applicationId: string }) {
+function ActionButtons({ onView, applicationId, onDelete }: { onView: () => void, applicationId: string, onDelete: (id: string) => void }) {
   return (
     <div className="flex items-center justify-end gap-1">
       <button
@@ -66,18 +68,47 @@ function ActionButtons({ onView, applicationId }: { onView: () => void, applicat
       </Link>
       <button
         type="button"
+        onClick={() => onDelete(applicationId)}
         title="Delete"
         aria-label="Delete"
         className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-red-500/10 hover:text-red-600 dark:text-neutral-400 dark:hover:text-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
       >
         <FiTrash2 className="h-4 w-4" />
       </button>
-      </div>
+    </div>
   );
 }
 
-export function ApplicationsTable({ applications }: { applications: Application[] }) {
+export function ApplicationsTable({ applications, onDelete }: { applications: Application[], onDelete: (applicationId: string) => Promise<{ success: boolean; message: string }> }) {
   const [selectedApplication, setSelectedApplication] = useState<Application | null>(null);
+  const [applicationToDelete, setApplicationToDelete] = useState<Application | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const handleDelete = async (applicationId: string) => {
+    const application = applications.find((app) => app.id === applicationId);
+    setApplicationToDelete(application ?? null);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!applicationToDelete) return;
+
+    setIsDeleting(true);
+    try {
+      const result = await onDelete(applicationToDelete.id);
+      if (result.success) {
+        toast.success(result.message || "Application deleted successfully.");
+        setApplicationToDelete(null);
+      } else {
+        toast.error(result.message || "Failed to delete application. Please try again.");
+        setApplicationToDelete(null);
+      }
+    } catch {
+      toast.error("Failed to delete application. Please try again.");
+      setApplicationToDelete(null);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
 
   if (applications.length === 0) {
     return (
@@ -143,6 +174,7 @@ export function ApplicationsTable({ applications }: { applications: Application[
                   <ActionButtons
                     onView={() => setSelectedApplication(application)}
                     applicationId={application.id}
+                    onDelete={handleDelete}
                   />
                 </td>
               </tr>
@@ -174,6 +206,7 @@ export function ApplicationsTable({ applications }: { applications: Application[
               <ActionButtons
                 onView={() => setSelectedApplication(application)}
                 applicationId={application.id}
+                onDelete={handleDelete}
               />
             </div>
           </div>
@@ -188,6 +221,15 @@ export function ApplicationsTable({ applications }: { applications: Application[
           />
         )}
       </AnimatePresence>
+
+      {applicationToDelete && (
+        <ApplicationDeleteModal
+          application={applicationToDelete}
+          isLoading={isDeleting}
+          onConfirm={handleConfirmDelete}
+          onClose={() => setApplicationToDelete(null)}
+        />
+      )}
     </>
   );
 }

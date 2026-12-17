@@ -1,9 +1,13 @@
 import { NextFunction, Request, Response } from "express";
-import { createApplicationService, getApplicationByIdService, getMyApplicationsService, updateApplicationService } from "../services/application.service.js";
+import { createApplicationService, deleteApplicationService, getApplicationByIdService, getMyApplicationsService, updateApplicationService } from "../services/application.service.js";
 import { UpdateApplicationInput } from "../types/application.type.js";
 import AppError from "../utils/AppError.js";
 
-export const createApplication = async (req: Request, res: Response, next: NextFunction) => {
+export const createApplication = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
     try {
         const userId = req.user?.id;
         if (!userId) {
@@ -55,7 +59,11 @@ export const getApplicationById = async (
     }
 }
 
-export const getMyApplications = async (req: Request, res: Response, next: NextFunction) => {
+export const getMyApplications = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
     try {
         const { q, sort, order, page, limit } = req.query;
 
@@ -117,17 +125,16 @@ export const updateApplication = async (
 ) => {
     try {
         const userId = req.user?.id;
-        const applicationId = req.params.applicationId;
-        const data = req.body as UpdateApplicationInput;
-
         if (!userId) {
             throw new AppError("Invalid session.", 401);
         }
 
+        const applicationId = req.params.applicationId;
         if (!applicationId || typeof applicationId !== "string") {
             throw new AppError("Invalid application ID.", 400);
         }
 
+        const data = req.body as UpdateApplicationInput;
         if (!data || typeof data !== "object" || Array.isArray(data)) {
             throw new AppError("Invalid request body.", 400);
         }
@@ -177,3 +184,33 @@ export const updateApplication = async (
         next(error);
     }
 };
+
+export const deleteApplication = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const userId = req.user?.id;
+        if (!userId) {
+            throw new AppError('Invalid session', 401);
+        }
+
+        const { applicationId } = req.params;
+        console.log(applicationId, 'applicationId');
+        if (!applicationId || typeof applicationId !== "string") {
+            throw new AppError("Invalid application ID.", 400);
+        }
+
+        const application = await deleteApplicationService(userId, applicationId);
+
+        return res.status(200).json({
+            success: true,
+            message: 'Application delete successfully',
+            applicationId: application.id
+        });
+    }
+    catch (error) {
+        next(error);
+    }
+}
