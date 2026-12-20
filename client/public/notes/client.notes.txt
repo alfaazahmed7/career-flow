@@ -113,3 +113,6 @@ export interface CreateApplicationData {
 }
 
 export type UpdateApplicationData = Partial<CreateApplicationData>;
+
+12. TypeScript as const
+as const in TypeScript tells TypeScript to treat the values as literal types instead of general types. It also makes the array readonly.

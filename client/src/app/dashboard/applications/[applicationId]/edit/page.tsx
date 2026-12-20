@@ -1,6 +1,6 @@
-import { getApplicationById } from "@/services/application/application.server.service";
-import { Application } from "@/types/application.type";
 import { EditApplication } from "@/components/dashboard/applications/edit/edit-application";
+import { getApplicationById } from "@/services/application.server.service";
+import { Application } from "@/types/application.type";
 
 type Props = {
   params: Promise<{

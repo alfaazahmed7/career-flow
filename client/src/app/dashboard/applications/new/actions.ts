@@ -1,8 +1,8 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-import { createApplication } from "@/services/application/application.server.service";
+import { createApplication } from "@/services/application.server.service";
 import { CreateApplicationData } from "@/types/application.type";
+import { revalidatePath } from "next/cache";
 
 export type CreateApplicationActionResult = {
   success: boolean;

@@ -2,7 +2,7 @@
 
 import { ThemeToggle } from "@/components/shared/navbar/theme-toggle";
 import { validateEmail } from "@/lib/auth-validation";
-import { loginUser } from "@/services/auth/auth.service";
+import { loginUser } from "@/services/auth.service";
 import { motion } from 'framer-motion';
 import Image from "next/image";
 import { useRouter } from "next/navigation";

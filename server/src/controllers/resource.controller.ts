@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import AppError from "../utils/AppError.js";
-import { createResourceService } from "../services/resource.service.js";
+import { createResourceService, getMyResourcesService } from "../services/resource.service.js";
 
 export const createResource = async (
     req: Request,
@@ -27,6 +27,30 @@ export const createResource = async (
         });
     }
     catch (error) {
-        next(error);
+        return next(error);
+    }
+}
+
+export const getMyResources = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const userId = req.user?.id;
+        if (!userId) {
+            throw new AppError('Invalid session', 401);
+        }
+
+        const resources = await getMyResourcesService(userId);
+
+        return res.status(200).json({
+            success: true,
+            message: 'Retrieve resources successfully',
+            resources
+        });
+    }
+    catch (error) {
+        return next(error)
     }
 }

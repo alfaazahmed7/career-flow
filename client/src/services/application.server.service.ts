@@ -1,3 +1,4 @@
+import { DeleteApplicationActionResult } from "@/app/dashboard/applications/actions";
 import { apiRequest } from "@/lib/apiRequest";
 import { getToken } from "@/lib/getToken";
 import { CreateApplicationData, CreateApplicationResponse, DeleteApplicationResponse, GetApplicationByIdResponse, getMyApplicationsResponse, UpdateApplicationData, UpdateApplicationResponse } from "@/types/application.type";
@@ -40,7 +41,7 @@ export const updateApplication = async (
 ): Promise<UpdateApplicationResponse> => {
     const token = await getToken();
 
-    return apiRequest(`/api/applications/${applicationId}/edit`, {
+    return apiRequest<UpdateApplicationResponse>(`/api/applications/${applicationId}/edit`, {
         method: 'PATCH',
         headers: {
             authorization: `Bearer ${token}`
@@ -52,7 +53,7 @@ export const updateApplication = async (
 export const deleteApplication = async (applicationId: string): Promise<DeleteApplicationResponse> => {
     const token = await getToken();
 
-    return apiRequest(`/api/applications/${applicationId}/delete`, {
+    return apiRequest<DeleteApplicationResponse>(`/api/applications/${applicationId}/delete`, {
         method: 'DELETE',
         headers: {
             authorization: `Bearer ${token}`

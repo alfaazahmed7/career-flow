@@ -15,7 +15,9 @@ export const apiRequest = async <T>(
 
     const headers = new Headers(options.headers);
 
-    if (options.body !== undefined && !headers.has('Content-Type')) {
+    const isFormData = options.body instanceof FormData;
+
+    if (options.body !== undefined && !isFormData && !headers.has('Content-Type')) {
         headers.set('Content-Type', 'application/json');
     }
 
@@ -25,7 +27,9 @@ export const apiRequest = async <T>(
         credentials: options.credentials ?? 'include',
         body: options.body === undefined
             ? undefined
-            : JSON.stringify(options.body)
+            : options.body instanceof FormData
+                ? options.body
+                : JSON.stringify(options.body)
     });
 
     const data = await res.json().catch(() => null);

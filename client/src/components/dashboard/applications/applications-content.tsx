@@ -1,9 +1,9 @@
 
+import { deleteApplicationAction } from "@/app/dashboard/applications/actions";
 import { ApplicationsPagination } from "@/components/dashboard/applications/applications-pagination";
 import { ApplicationsTable } from "@/components/dashboard/applications/applications-table";
 import { ApplicationsToolbar } from "@/components/dashboard/applications/applications-toolbar";
-import { deleteApplicationAction } from "@/app/dashboard/applications/actions";
-import { getMyApplications } from "@/services/application/application.server.service";
+import { getMyApplications } from "@/services/application.server.service";
 import { Application, ApplicationPageProps } from "@/types/application.type";
 import Link from "next/link";
 import { FiAlertCircle, FiPlus } from "react-icons/fi";

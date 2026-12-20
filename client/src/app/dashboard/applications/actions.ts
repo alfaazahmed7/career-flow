@@ -1,7 +1,7 @@
 "use server";
 
+import { deleteApplication } from "@/services/application.server.service";
 import { revalidatePath } from "next/cache";
-import { deleteApplication } from "@/services/application/application.server.service";
 
 export type DeleteApplicationActionResult = {
   success: boolean;

@@ -6,7 +6,7 @@ import { createDocument } from '../controllers/document.controller.js';
 const router = express.Router();
 
 router.post(
-    '/document/create',
+    '/documents/create',
     protect,
     uploadDocument.single('file'),
     createDocument

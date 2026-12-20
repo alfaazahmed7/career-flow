@@ -1,4 +1,4 @@
-import { getMe } from "@/services/auth/auth.server.service";
+import { getMe } from "@/services/auth.server.service";
 import { Suspense } from "react";
 import { NavbarClient, NavbarUser } from "./navbar-client";
 import NavbarSkeleton from "./navbar-skeletion";
