@@ -4,9 +4,9 @@ import { protect } from '../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
-router.post('/register', registerUser);
-router.post('/login', loginUser);
-router.get('/logout', logoutUser);
-router.get('/get-me', protect, getMe);
+router.post('/auth/register', registerUser);
+router.post('/auth/login', loginUser);
+router.get('/auth/logout', logoutUser);
+router.get('/auth/get-me', protect, getMe);
 
 export default router;

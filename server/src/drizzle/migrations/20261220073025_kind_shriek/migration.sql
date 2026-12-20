@@ -1,0 +1,1 @@
+ALTER TABLE "documents" ADD COLUMN "type" "document_type" DEFAULT 'other'::"document_type" NOT NULL;

@@ -19,11 +19,15 @@ app.get('/', (req, res) => {
 
 // route imports
 import authRoutes from './routes/auth.route.js';
-import applicationRoutes from './routes/application.routes.js';
+import applicationRoutes from './routes/application.route.js';
+import resourceRoutes from './routes/resource.route.js';
+import documentRoutes from './routes/document.route.js';
 
 // routes
-app.use('/api/auth', authRoutes);
+app.use('/api', authRoutes);
 app.use('/api', applicationRoutes);
+app.use('/api', resourceRoutes);
+app.use('/api', documentRoutes);
 
 // global error handler
 app.use(errorMiddleware);

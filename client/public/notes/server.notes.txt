@@ -4,3 +4,6 @@
 Type	Meaning	Used for
 $inferSelect	Infer the SELECT type	Reading data from database
 $inferInsert	Infer the INSERT type	Inserting data into database
+
+3. PostgrsSQL onDelete: 'cascade'
+onDelete: 'cascade' is a foreign key action in PostgreSQL. It automatically deletes related records when the referenced parent record is deleted.

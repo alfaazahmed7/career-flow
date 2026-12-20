@@ -1,0 +1,53 @@
+import { Request, Response, NextFunction } from "express";
+import AppError from "../utils/AppError.js";
+import { createDocumentService } from "../services/document.service.js";
+
+const allowedDocumentTypes = [
+    "resume",
+    "cover_letter",
+    "certificate",
+    "portfolio",
+    "other"
+] as const;
+
+export const createDocument = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const userId = req.user?.id;
+        if (!userId) {
+            throw new AppError('Invalid session', 401);
+        }
+
+        const { name, type } = req.body
+        if (!name?.trim()) {
+            throw new AppError('Document name is required', 400);
+        }
+
+        if (!allowedDocumentTypes.includes(type)) {
+            throw new AppError('Invalid document type', 400);
+        }
+
+        if (!req.file) {
+            throw new AppError('Please upload a document', 400);
+        }
+
+        const document = await createDocumentService({
+            userId,
+            name: name.trim(),
+            type,
+            file: req.file
+        });
+
+        return res.status(201).json({
+            success: true,
+            message: 'Document uploaded successfully',
+            document
+        });
+    }
+    catch (error) {
+        next(error);
+    }
+}
