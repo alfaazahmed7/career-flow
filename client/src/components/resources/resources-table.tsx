@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
 import Link from "next/link";
-import { FiCheck, FiCopy, FiLink } from "react-icons/fi";
+import { useRouter } from "next/navigation";
+import { FiCheck, FiCopy, FiLink, FiTrash2 } from "react-icons/fi";
 import { Resource } from "@/types/resource.type";
+import { DeleteConfirmationModal } from "@/components/resources/delete-confirmation-modal";
 
 function formatDate(date: string) {
   return new Date(date).toLocaleDateString("en-US", {
@@ -20,8 +22,20 @@ const iconButtonClass = (active: boolean) =>
     active ? "bg-indigo-600 text-white" : ""
   }`;
 
-export function ResourcesTable({ resources }: { resources: Resource[] }) {
+export function ResourcesTable({
+  resources,
+  onDelete,
+}: {
+  resources: Resource[];
+  onDelete: (resourceId: string) => Promise<{
+    success: boolean;
+    message: string;
+  }>;
+}) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [resourceToDelete, setResourceToDelete] = useState<Resource | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const router = useRouter();
 
   const handleCopy = async (url: string, id: string) => {
     try {
@@ -31,6 +45,31 @@ export function ResourcesTable({ resources }: { resources: Resource[] }) {
       setTimeout(() => setCopiedId(null), 2000);
     } catch {
       toast.error("Failed to copy URL.");
+    }
+  };
+
+  const handleDelete = (id: string) => {
+    const resource = resources.find((r) => r.id === id);
+    setResourceToDelete(resource ?? null);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!resourceToDelete) return;
+
+    setIsDeleting(true);
+    try {
+      const result = await onDelete(resourceToDelete.id);
+      if (result.success) {
+        toast.success(result.message || "Resource deleted successfully.");
+        setResourceToDelete(null);
+        router.refresh();
+      } else {
+        toast.error(result.message || "Failed to delete resource. Please try again.");
+      }
+    } catch {
+      toast.error("Failed to delete resource. Please try again.");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -56,7 +95,8 @@ export function ResourcesTable({ resources }: { resources: Resource[] }) {
   }
 
   return (
-    <div className="overflow-x-auto">
+    <>
+      <div className="overflow-x-auto">
       <table className="w-full text-left text-sm border-collapse">
         <thead>
           <tr className="bg-black/[0.03] dark:bg-white/[0.05]">
@@ -68,6 +108,9 @@ export function ResourcesTable({ resources }: { resources: Resource[] }) {
             </th>
             <th className="px-5 py-3 align-middle text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
               Added
+            </th>
+            <th className="px-5 py-3 align-middle text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              Actions
             </th>
           </tr>
         </thead>
@@ -107,10 +150,32 @@ export function ResourcesTable({ resources }: { resources: Resource[] }) {
               <td className="px-5 py-4 align-middle whitespace-nowrap text-neutral-600 dark:text-neutral-400">
                 {formatDate(resource.created_at)}
               </td>
+              <td className="px-5 py-4 align-middle">
+                <button
+                  type="button"
+                  onClick={() => handleDelete(resource.id)}
+                  title="Delete"
+                  aria-label="Delete"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-red-500/10 hover:text-red-600 dark:text-neutral-400 dark:hover:text-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                >
+                  <FiTrash2 className="h-4 w-4" />
+                </button>
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
-    </div>
+      </div>
+
+    {resourceToDelete && (
+      <DeleteConfirmationModal
+        title="Delete resource"
+        itemName={resourceToDelete.name}
+        isLoading={isDeleting}
+        onConfirm={handleConfirmDelete}
+        onClose={() => setResourceToDelete(null)}
+      />
+    )}
+    </>
   );
 }

@@ -22,3 +22,9 @@ export interface GetMyResourcesResponse {
     message: string,
     resources: Resource[]
 }
+
+export interface DeleteResourceResponse {
+    success: boolean,
+    message: string,
+    resourceId: string
+}

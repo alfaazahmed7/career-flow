@@ -31,3 +31,9 @@ export interface GetMyDocumentsResponse {
     message: string,
     documents: DocumentResponse[]
 }
+
+export interface DeleteDocumentResponse {
+    success: boolean,
+    message: string,
+    documentId: string
+}

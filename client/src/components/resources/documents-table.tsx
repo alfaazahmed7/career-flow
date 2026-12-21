@@ -1,6 +1,12 @@
+'use client'
+
 import Link from "next/link";
-import { FiEye, FiFileText } from "react-icons/fi";
+import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
+import { useState } from "react";
+import { FiEye, FiFileText, FiTrash2 } from "react-icons/fi";
 import { DocumentResponse } from "@/types/document.type";
+import { DeleteConfirmationModal } from "@/components/resources/delete-confirmation-modal";
 
 function formatDate(date: string) {
   return new Date(date).toLocaleDateString("en-US", {
@@ -38,7 +44,44 @@ const typeBadgeClass = (type: string) => {
   return `${base} ${variants[type] ?? variants.other}`;
 };
 
-export function DocumentsTable({ documents }: { documents: DocumentResponse[] }) {
+export function DocumentsTable({
+  documents,
+  onDelete,
+}: {
+  documents: DocumentResponse[];
+  onDelete: (documentId: string) => Promise<{
+    success: boolean;
+    message: string;
+  }>;
+}) {
+  const [documentToDelete, setDocumentToDelete] = useState<DocumentResponse | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const router = useRouter();
+
+  const handleDelete = (id: string) => {
+    const document = documents.find((d) => d.id === id);
+    setDocumentToDelete(document ?? null);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!documentToDelete) return;
+
+    setIsDeleting(true);
+    try {
+      const result = await onDelete(documentToDelete.id);
+      if (result.success) {
+        toast.success(result.message || "Document deleted successfully.");
+        setDocumentToDelete(null);
+        router.refresh();
+      } else {
+        toast.error(result.message || "Failed to delete document. Please try again.");
+      }
+    } catch {
+      toast.error("Failed to delete document. Please try again.");
+    } finally {
+      setIsDeleting(false);
+    }
+  };
   if (documents.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center gap-3 py-16 text-center">
@@ -61,64 +104,87 @@ export function DocumentsTable({ documents }: { documents: DocumentResponse[] })
   }
 
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm border-collapse">
-        <thead>
-          <tr className="bg-black/[0.03] dark:bg-white/[0.05]">
-            <th className="px-5 py-3 align-middle text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-              File Name
-            </th>
-            <th className="px-5 py-3 align-middle text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-              Name
-            </th>
-            <th className="px-5 py-3 align-middle text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-              Type
-            </th>
-            <th className="px-5 py-3 align-middle text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-              Action
-            </th>
-            <th className="px-5 py-3 align-middle text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-              Added
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {documents.map((document) => (
-            <tr
-              key={document.id}
-              className="border-t border-black/10 dark:border-white/10 transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
-            >
-              <td className="px-5 py-4 align-middle">
-                <span className="block max-w-xs truncate font-medium text-neutral-900 dark:text-neutral-100"
-                  >{document.original_file_name}</span>
-              </td>
-              <td className="px-5 py-4 align-middle">
-                <span className="block max-w-xs truncate text-neutral-700 dark:text-neutral-300"
-                  >{document.name}</span>
-              </td>
-              <td className="px-5 py-4 align-middle">
-                <span className={typeBadgeClass(document.type)}>
-                  {getDocumentTypeLabel(document.type)}
-                </span>
-              </td>
-              <td className="px-5 py-4 align-middle">
-                <a
-                  href={document.file_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 bg-transparent px-3 py-1.5 text-sm font-medium text-neutral-600 hover:bg-black/5 hover:text-neutral-900 dark:border-white/10 dark:text-neutral-300 dark:hover:bg-white/10 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                >
-                  <FiEye className="h-3.5 w-3.5" />
-                  View
-                </a>
-              </td>
-              <td className="px-5 py-4 align-middle whitespace-nowrap text-neutral-600 dark:text-neutral-400">
-                {formatDate(document.created_at)}
-              </td>
+    <>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr className="bg-black/[0.03] dark:bg-white/[0.05]">
+              <th className="px-5 py-3 align-middle text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                File Name
+              </th>
+              <th className="px-5 py-3 align-middle text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                Name
+              </th>
+              <th className="px-5 py-3 align-middle text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                Type
+              </th>
+              <th className="px-5 py-3 align-middle text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                Action
+              </th>
+              <th className="px-5 py-3 align-middle text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                Added
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {documents.map((document) => (
+              <tr
+                key={document.id}
+                className="border-t border-black/10 dark:border-white/10 transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
+              >
+                <td className="px-5 py-4 align-middle">
+                  <span className="block max-w-xs truncate font-medium text-neutral-900 dark:text-neutral-100"
+                  >{document.original_file_name}</span>
+                </td>
+                <td className="px-5 py-4 align-middle">
+                  <span className="block max-w-xs truncate text-neutral-700 dark:text-neutral-300"
+                  >{document.name}</span>
+                </td>
+                <td className="px-5 py-4 align-middle">
+                  <span className={typeBadgeClass(document.type)}>
+                    {getDocumentTypeLabel(document.type)}
+                  </span>
+                </td>
+                <td className="px-5 py-4 align-middle">
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={document.file_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 bg-transparent px-3 py-1.5 text-sm font-medium text-neutral-600 hover:bg-black/5 hover:text-neutral-900 dark:border-white/10 dark:text-neutral-300 dark:hover:bg-white/10 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    >
+                      <FiEye className="h-3.5 w-3.5" />
+                      View
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(document.id)}
+                      title="Delete"
+                      aria-label="Delete"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-red-500/10 hover:text-red-600 dark:text-neutral-400 dark:hover:text-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    >
+                      <FiTrash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </td>
+                <td className="px-5 py-4 align-middle whitespace-nowrap text-neutral-600 dark:text-neutral-400">
+                  {formatDate(document.created_at)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {documentToDelete && (
+        <DeleteConfirmationModal
+          title="Delete document"
+          itemName={documentToDelete.original_file_name}
+          isLoading={isDeleting}
+          onConfirm={handleConfirmDelete}
+          onClose={() => setDocumentToDelete(null)}
+        />
+      )}
+    </>
   );
 }

@@ -4,6 +4,8 @@ import { ResourcesTable } from "@/components/resources/resources-table";
 import { DocumentsTable } from "@/components/resources/documents-table";
 import { Resource, GetMyResourcesResponse } from "@/types/resource.type";
 import { DocumentResponse, GetMyDocumentsResponse } from "@/types/document.type";
+import { deleteResourceAction } from "@/app/dashboard/resources/delete-resource/actions";
+import { deleteDocumentAction } from "@/app/dashboard/resources/delete-document/actions";
 import Link from "next/link";
 import { FiPlus } from "react-icons/fi";
 
@@ -89,7 +91,7 @@ export default async function Page() {
               </h2>
             </div>
             <div className="p-5 sm:p-6">
-              <ResourcesTable resources={resources} />
+              <ResourcesTable resources={resources} onDelete={deleteResourceAction} />
             </div>
           </section>
 
@@ -102,7 +104,7 @@ export default async function Page() {
               </h2>
             </div>
             <div className="p-5 sm:p-6">
-              <DocumentsTable documents={documents} />
+              <DocumentsTable documents={documents} onDelete={deleteDocumentAction} />
             </div>
           </section>
         </>

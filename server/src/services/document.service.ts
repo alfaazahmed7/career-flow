@@ -5,7 +5,7 @@ import { supabase } from "../config/supabase.js";
 import AppError from "../utils/AppError.js";
 import { db } from "../config/db.js";
 import { documents } from "../drizzle/schema.js";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 
 export const createDocumentService = async (
     documentData: CreateDocumentData
@@ -73,4 +73,44 @@ export const getMyDocumentsService = async (userId: string) => {
     );
 
     return documentWithUrls;
+}
+
+export const deleteDocumentService = async (
+    userId: string,
+    documentId: string
+) => {
+    const [document] = await db.select()
+        .from(documents)
+        .where(
+            and(
+                eq(documents.id, documentId),
+                eq(documents.user_id, userId)
+            )
+        ).limit(1);
+
+    if (!document) {
+        throw new AppError('Document not found', 404);
+    }
+
+    const bucketName = process.env.SUPABASE_BUCKET_NAME as string;
+
+    // remove the actual file from supabase
+    const { error: storageError } = await supabase.storage
+        .from(bucketName)
+        .remove([document.file_path]);
+
+    if (storageError) {
+        throw new AppError(`Failed to delete document from storage: ${storageError.message}`, 400);
+    }
+
+    // remove document metadata from neon
+    const [deletedDocument] = await db.delete(documents)
+        .where(
+            and(
+                eq(documents.id, documentId),
+                eq(documents.user_id, userId)
+            )
+        ).returning({ deletedId: documents.id });
+
+    return deletedDocument;
 }
