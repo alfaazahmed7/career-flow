@@ -1,4 +1,5 @@
-import { integer, pgEnum, pgTable, text, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { check, integer, pgEnum, pgTable, text, time, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
 
 export const jobTypeEnum = pgEnum('job_type', [
     'full_time',
@@ -28,6 +29,26 @@ export const documentTypeEnum = pgEnum("document_type", [
     "certificate",
     "portfolio",
     "other"
+]);
+
+export const interviewTypeEnum = pgEnum('interview_type', [
+    'hr',
+    'technical',
+    'screening',
+    'behavioral'
+]);
+
+export const interviewStatusEnum = pgEnum('interview_status', [
+    'scheduled',
+    'completed',
+    'cancelled',
+    'rescheduled'
+]);
+
+export const interviewOutcomeEnum = pgEnum('interview_outcome', [
+    'pending',
+    'passed',
+    'failed'
 ]);
 
 export const users = pgTable('users', {
@@ -72,3 +93,23 @@ export const documents = pgTable('documents', {
     file_size: integer().notNull(),
     created_at: timestamp({ withTimezone: true }).defaultNow().notNull()
 });
+
+export const interviews = pgTable('interviews', {
+    id: uuid().primaryKey().defaultRandom(),
+    application_id: uuid().notNull().references(() => applications.id, { onDelete: 'cascade' }),
+    type: interviewTypeEnum().notNull(),
+    date: timestamp({ withTimezone: true }).notNull(),
+    time: time().notNull(),
+    duration_minutes: integer().notNull(),
+    location: varchar({ length: 255 }),
+    meeting_url: text(),
+    status: interviewStatusEnum().notNull().default('scheduled'),
+    outcome: interviewOutcomeEnum().notNull().default('pending'),
+    created_at: timestamp({ withTimezone: true }).defaultNow().notNull(),
+    updated_at: timestamp({ withTimezone: true }).defaultNow().notNull()
+}, (table) => [
+    check(
+        'interview_duration_positive',
+        sql`${table.duration_minutes} > 0`
+    )
+]);

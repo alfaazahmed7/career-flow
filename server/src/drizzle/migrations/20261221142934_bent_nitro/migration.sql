@@ -1,0 +1,1 @@
+ALTER TABLE "interviews" ADD COLUMN "meeting_url" text;

@@ -1,0 +1,90 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "f2f2db6b-934d-4ae8-ade6-f634b3f98e45",
+  "prevIds": [
+    "dbdb2103-7800-45c2-925d-a48fea25ba30"
+  ],
+  "footprints": [
+    {
+      "statementType": "recreate_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "interview_status"
+      ],
+      "writes": [
+        "s|enum|public.interview_status",
+        "n|enum|public.interview_status",
+        "e|enum|public.interview_status",
+        "n|type|public.interview_status",
+        "s|colprop|public.interviews.status.type",
+        "s|colprop|public.interviews.status.default"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|tbl|public.interviews",
+        "n|sch|public",
+        "n|col|public.interviews.status"
+      ],
+      "sqlHash": "8a9e925923c47f03"
+    },
+    {
+      "statementType": "recreate_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "interview_type"
+      ],
+      "writes": [
+        "s|enum|public.interview_type",
+        "n|enum|public.interview_type",
+        "e|enum|public.interview_type",
+        "n|type|public.interview_type",
+        "s|colprop|public.interviews.type.type",
+        "s|colprop|public.interviews.type.default"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|tbl|public.interviews",
+        "n|sch|public",
+        "n|col|public.interviews.type"
+      ],
+      "sqlHash": "6d033289a7f177ca"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"interview_status\"]",
+      "set": {
+        "values": [
+          "scheduled",
+          "completed",
+          "cancelled",
+          "rescheduled"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"interview_type\"]",
+      "set": {
+        "values": [
+          "hr",
+          "technical",
+          "screening",
+          "behavioral"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"interviews\",\"status\"]",
+      "set": {
+        "default": "'scheduled'"
+      }
+    }
+  ]
+}

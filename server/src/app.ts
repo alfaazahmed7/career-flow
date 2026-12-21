@@ -22,12 +22,14 @@ import authRoutes from './routes/auth.route.js';
 import applicationRoutes from './routes/application.route.js';
 import resourceRoutes from './routes/resource.route.js';
 import documentRoutes from './routes/document.route.js';
+import interviewRoutes from './routes/interview.route.js';
 
 // routes
 app.use('/api', authRoutes);
 app.use('/api', applicationRoutes);
 app.use('/api', resourceRoutes);
 app.use('/api', documentRoutes);
+app.use('/api', interviewRoutes);
 
 // global error handler
 app.use(errorMiddleware);

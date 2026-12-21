@@ -1,12 +1,12 @@
 'use client'
 
+import { DeleteConfirmationModal } from "@/components/dashboard/resources/delete-confirmation-modal";
+import { DocumentResponse } from "@/types/document.type";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
 import { useState } from "react";
 import { FiEye, FiFileText, FiTrash2 } from "react-icons/fi";
-import { DocumentResponse } from "@/types/document.type";
-import { DeleteConfirmationModal } from "@/components/resources/delete-confirmation-modal";
+import { toast } from "react-toastify";
 
 function formatDate(date: string) {
   return new Date(date).toLocaleDateString("en-US", {

@@ -7,3 +7,14 @@ $inferInsert	Infer the INSERT type	Inserting data into database
 
 3. PostgrsSQL onDelete: 'cascade'
 onDelete: 'cascade' is a foreign key action in PostgreSQL. It automatically deletes related records when the referenced parent record is deleted.
+
+4. Drizzle check
+example:
+check(
+    'interview_duration_positive',
+    sql`${table.duration_minutes} > 0`
+)
+
+Here:
+- 'interview_duration_positive' → Constraint name.
+- sql$ > 0`` → The actual validation rule.

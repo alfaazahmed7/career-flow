@@ -1,0 +1,63 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "4f8b08f2-6fbe-4d6f-840e-5e5db53bcd3f",
+  "prevIds": [
+    "f2f2db6b-934d-4ae8-ade6-f634b3f98e45"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "interviews",
+        "status"
+      ],
+      "writes": [
+        "s|colprop|public.interviews.status.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.interviews",
+        "n|sch|public",
+        "n|col|public.interviews.status"
+      ],
+      "sqlHash": "5e58be29ef1b5d22"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "interviews",
+        "outcome"
+      ],
+      "writes": [
+        "s|colprop|public.interviews.outcome.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.interviews",
+        "n|sch|public",
+        "n|col|public.interviews.outcome"
+      ],
+      "sqlHash": "9d38d88d54b6a465"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"interviews\",\"status\"]",
+      "set": {
+        "notNull": true
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"interviews\",\"outcome\"]",
+      "set": {
+        "notNull": true
+      }
+    }
+  ]
+}

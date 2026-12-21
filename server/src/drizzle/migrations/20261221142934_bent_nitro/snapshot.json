@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "40df6558-043a-4e88-855e-1f23ae5b283b",
+  "prevIds": [
+    "4f8b08f2-6fbe-4d6f-840e-5e5db53bcd3f"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "interviews",
+        "meeting_url"
+      ],
+      "writes": [
+        "s|col|public.interviews.meeting_url",
+        "n|col|public.interviews.meeting_url",
+        "e|col|public.interviews.meeting_url"
+      ],
+      "reads": [
+        "n|tbl|public.interviews",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "interviews",
+        "name": "meeting_url",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

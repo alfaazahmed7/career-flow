@@ -1,7 +1,7 @@
 import { getMyDocuments } from "@/services/document.server.service";
 import { getMyResources } from "@/services/resource.server.service";
-import { ResourcesTable } from "@/components/resources/resources-table";
-import { DocumentsTable } from "@/components/resources/documents-table";
+import { ResourcesTable } from "@/components/dashboard/resources/resources-table";
+import { DocumentsTable } from "@/components/dashboard/resources/documents-table";
 import { Resource, GetMyResourcesResponse } from "@/types/resource.type";
 import { DocumentResponse, GetMyDocumentsResponse } from "@/types/document.type";
 import { deleteResourceAction } from "@/app/dashboard/resources/delete-resource/actions";

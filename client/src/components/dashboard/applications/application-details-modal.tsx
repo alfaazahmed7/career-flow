@@ -9,6 +9,7 @@ import {
   workplaceTypeOptions,
   statusOptions,
 } from "@/components/dashboard/applications/new/application-options";
+import Link from "next/link";
 
 // Same date format used in the applications table.
 function formatDate(date: string) {
@@ -238,10 +239,18 @@ export function ApplicationDetailsModal({
               </DetailItem>
             </div>
           </section>
+
         </div>
 
         {/* Footer */}
         <div className="flex shrink-0 flex-wrap items-center justify-end gap-3 border-t border-black/10 px-6 py-4 dark:border-white/10">
+          <Link
+            href={`/dashboard/interviews/new?applicationId=${application.id}`}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition-colors hover:bg-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none"
+          >
+            <FiCalendar className="h-4 w-4" />
+            Schedule Interview
+          </Link>
           <button
             type="button"
             onClick={onClose}
