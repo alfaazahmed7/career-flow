@@ -1,6 +1,6 @@
 import { apiRequest } from "@/lib/apiRequest";
 import { getToken } from "@/lib/getToken";
-import { CreateDocumentData, CreateDocumentResponse } from "@/types/document.type";
+import { CreateDocumentData, CreateDocumentResponse, GetMyDocumentsResponse } from "@/types/document.type";
 
 export const createDocument = async (documentData: CreateDocumentData): Promise<CreateDocumentResponse> => {
     const token = await getToken();
@@ -16,5 +16,15 @@ export const createDocument = async (documentData: CreateDocumentData): Promise<
             authorization: `Bearer ${token}`
         },
         body: formData
+    });
+}
+
+export const getMyDocuments = async (): Promise<GetMyDocumentsResponse> => {
+    const token = await getToken();
+
+    return apiRequest<GetMyDocumentsResponse>('/api/documents/my-documents', {
+        headers: {
+            authorization: `Bearer ${token}`
+        }
     });
 }

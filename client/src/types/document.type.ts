@@ -16,8 +16,18 @@ export interface Document {
     created_at: string
 }
 
+export interface DocumentResponse extends Document {
+    file_url: string
+}
+
 export interface CreateDocumentResponse {
     success: boolean,
     message: string,
     document: Document
+}
+
+export interface GetMyDocumentsResponse {
+    success: boolean,
+    message: string,
+    documents: DocumentResponse[]
 }

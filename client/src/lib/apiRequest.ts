@@ -1,5 +1,4 @@
 const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL;
-console.log(baseUrl);
 
 type ApiRequestOptions = Omit<RequestInit, 'body'> & {
     body?: unknown;

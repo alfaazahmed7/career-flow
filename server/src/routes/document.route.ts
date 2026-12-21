@@ -1,7 +1,7 @@
 import express from 'express';
 import { protect } from '../middlewares/auth.middleware.js';
 import { uploadDocument } from '../middlewares/upload.middleware.js';
-import { createDocument } from '../controllers/document.controller.js';
+import { createDocument, getMyDocuments } from '../controllers/document.controller.js';
 
 const router = express.Router();
 
@@ -11,5 +11,6 @@ router.post(
     uploadDocument.single('file'),
     createDocument
 );
+router.get('/documents/my-documents', protect, getMyDocuments);
 
 export default router;

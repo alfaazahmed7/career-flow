@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import AppError from "../utils/AppError.js";
-import { createDocumentService } from "../services/document.service.js";
+import { createDocumentService, getMyDocumentsService } from "../services/document.service.js";
 
 const allowedDocumentTypes = [
     "resume",
@@ -49,5 +49,29 @@ export const createDocument = async (
     }
     catch (error) {
         next(error);
+    }
+}
+
+export const getMyDocuments = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const userId = req.user?.id;
+        if (!userId) {
+            throw new AppError('Invalid session', 401);
+        }
+
+        const myDocuments = await getMyDocumentsService(userId);
+
+        return res.status(200).json({
+            success: true,
+            message: 'Documents retrieved successfully',
+            documents: myDocuments
+        });
+    }
+    catch (error) {
+        return next(error);
     }
 }

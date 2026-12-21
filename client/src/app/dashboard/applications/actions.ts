@@ -13,7 +13,6 @@ export async function deleteApplicationAction(
 ): Promise<DeleteApplicationActionResult> {
   try {
     const response = await deleteApplication(applicationId);
-    console.log(response, 'response');
     if (!response.success) {
       return {
         success: false,

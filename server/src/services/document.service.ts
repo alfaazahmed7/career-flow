@@ -5,6 +5,7 @@ import { supabase } from "../config/supabase.js";
 import AppError from "../utils/AppError.js";
 import { db } from "../config/db.js";
 import { documents } from "../drizzle/schema.js";
+import { desc, eq } from "drizzle-orm";
 
 export const createDocumentService = async (
     documentData: CreateDocumentData
@@ -43,4 +44,33 @@ export const createDocumentService = async (
 
     const document = result[0];
     return document;
+}
+
+export const getMyDocumentsService = async (userId: string) => {
+    const myDocuments = await db
+        .select()
+        .from(documents)
+        .where(eq(documents.user_id, userId))
+        .orderBy(desc(documents.created_at));
+
+    const bucketName = process.env.SUPABASE_BUCKET_NAME as string;
+
+    const documentWithUrls = await Promise.all(
+        myDocuments.map(async (document) => {
+            const { data, error } = await supabase.storage
+                .from(bucketName)
+                .createSignedUrl(document.file_path, 60 * 10); // 60 * 10 means the signed URL expires after 10 minutes.
+
+            if (error) {
+                throw new AppError(`Failed to generate document URL: ${error.message}`, 400);
+            }
+
+            return {
+                ...document,
+                file_url: data.signedUrl
+            }
+        })
+    );
+
+    return documentWithUrls;
 }

@@ -11,7 +11,6 @@ import { FiAlertCircle, FiPlus } from "react-icons/fi";
 export default async function ApplicationsContent({ searchParams }: ApplicationPageProps) {
     const params = await searchParams;
     const queryString = new URLSearchParams(params as Record<string, string>).toString();
-    console.log(params, queryString, 'ddd');
 
     let applications: Application[] = [];
 
