@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FiAlertCircle, FiArrowLeft } from "react-icons/fi";
-import { CreateInterview } from "@/components/dashboard/interviews/create-interview";
+import { CreateInterview } from "@/components/dashboard/interviews/new/create-interview";
 import { getApplicationById } from "@/services/application.server.service";
 
 type NewInterviewPageProps = {

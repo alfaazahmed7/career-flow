@@ -3,8 +3,12 @@
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { InterviewListingItem } from "@/types/interview.type";
 import { InterviewDetailsModal } from "@/components/dashboard/interviews/interview-details-modal";
+import { InterviewDeleteModal } from "@/components/dashboard/interviews/interview-delete-modal";
+import { deleteInterviewAction } from "@/app/dashboard/interviews/actions";
 import { FiEye, FiEdit2, FiTrash2 } from "react-icons/fi";
 
 function formatDate(date: string) {
@@ -76,37 +80,38 @@ function OutcomeBadge({ value }: { value: string }) {
 }
 
 function ActionButtons({
+    interview,
     onView,
-    onEdit,
     onDelete,
 }: {
-    onView: () => void;
-    onEdit: () => void;
-    onDelete: () => void;
+    interview: InterviewListingItem;
+    onView: (interview: InterviewListingItem) => void;
+    onDelete: (interview: InterviewListingItem) => void;
 }) {
     return (
         <div className="flex items-center justify-end gap-1">
             <button
                 type="button"
-                onClick={onView}
+                onClick={() => onView(interview)}
                 title="View details"
                 aria-label="View details"
                 className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-black/5 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
                 <FiEye className="h-4 w-4" />
             </button>
+            <Link href={`/dashboard/interviews/${interview.id}/edit`}>
+                <button
+                    type="button"
+                    title="Edit"
+                    aria-label="Edit"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-black/5 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                >
+                    <FiEdit2 className="h-4 w-4" />
+                </button>
+            </Link>
             <button
                 type="button"
-                onClick={onEdit}
-                title="Edit"
-                aria-label="Edit"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-black/5 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-            >
-                <FiEdit2 className="h-4 w-4" />
-            </button>
-            <button
-                type="button"
-                onClick={onDelete}
+                onClick={() => onDelete(interview)}
                 title="Delete"
                 aria-label="Delete"
                 className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-red-500/10 hover:text-red-600 dark:text-neutral-400 dark:hover:text-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
@@ -118,18 +123,39 @@ function ActionButtons({
 }
 
 export function InterviewsTable({ interviews }: { interviews: InterviewListingItem[] }) {
+    const router = useRouter();
     const [selectedInterview, setSelectedInterview] = useState<InterviewListingItem | null>(null);
+    const [interviewToDelete, setInterviewToDelete] = useState<InterviewListingItem | null>(null);
+    const [isDeleting, setIsDeleting] = useState(false);
 
     const handleView = (interview: InterviewListingItem) => {
         setSelectedInterview(interview);
     };
 
-    const handleEdit = () => {
-        toast.info("Edit interview is coming soon.");
+    const handleDelete = (interview: InterviewListingItem) => {
+        setInterviewToDelete(interview);
     };
 
-    const handleDelete = () => {
-        toast.info("Delete interview is coming soon.");
+    const handleConfirmDelete = async () => {
+        if (!interviewToDelete) return;
+
+        setIsDeleting(true);
+        try {
+            const result = await deleteInterviewAction(interviewToDelete.id);
+            if (result.success) {
+                toast.success(result.message || "Interview deleted successfully.");
+                setInterviewToDelete(null);
+                router.refresh();
+            } else {
+                toast.error(result.message || "Failed to delete interview. Please try again.");
+                setInterviewToDelete(null);
+            }
+        } catch {
+            toast.error("Failed to delete interview. Please try again.");
+            setInterviewToDelete(null);
+        } finally {
+            setIsDeleting(false);
+        }
     };
 
     if (interviews.length === 0) {
@@ -184,9 +210,9 @@ export function InterviewsTable({ interviews }: { interviews: InterviewListingIt
                                 </td>
                                 <td className="px-5 py-4 align-middle">
                                     <ActionButtons
+                                        interview={interview}
                                         onView={() => handleView(interview)}
-                                        onEdit={handleEdit}
-                                        onDelete={handleDelete}
+                                        onDelete={() => handleDelete(interview)}
                                     />
                                 </td>
                             </tr>
@@ -217,9 +243,9 @@ export function InterviewsTable({ interviews }: { interviews: InterviewListingIt
                         </div>
                         <div className="mt-3 flex justify-end">
                             <ActionButtons
+                                interview={interview}
                                 onView={() => handleView(interview)}
-                                onEdit={handleEdit}
-                                onDelete={handleDelete}
+                                onDelete={() => handleDelete(interview)}
                             />
                         </div>
                     </div>
@@ -234,6 +260,19 @@ export function InterviewsTable({ interviews }: { interviews: InterviewListingIt
                     />
                 )}
             </AnimatePresence>
+
+            {interviewToDelete && (
+                <InterviewDeleteModal
+                    interview={{
+                        id: interviewToDelete.id,
+                        company_name: interviewToDelete.company_name,
+                        job_title: interviewToDelete.job_title,
+                    }}
+                    isLoading={isDeleting}
+                    onConfirm={handleConfirmDelete}
+                    onClose={() => setInterviewToDelete(null)}
+                />
+            )}
         </>
     );
 }

@@ -2,7 +2,7 @@ import { and, eq } from "drizzle-orm";
 import { db } from "../config/db.js";
 import { applications, interviews } from "../drizzle/schema.js";
 import AppError from "../utils/AppError.js";
-import { CreateInterviewServiceData } from "../types/interview.type.js";
+import { CreateInterviewServiceData, UpdateInterviewServiceData } from "../types/interview.type.js";
 
 export const createInterviewService = async (
     interviewData: CreateInterviewServiceData
@@ -47,4 +47,61 @@ export const getMyInterviewsService = async (userId: string) => {
 
     const myInterviews = result;
     return myInterviews;
+}
+
+export const updateInterviewService = async (
+    interviewId: string,
+    userId: string,
+    data: UpdateInterviewServiceData
+) => {
+    const result = await db
+        .update(interviews)
+        .set({
+            ...data,
+            updated_at: new Date(),
+        })
+        .where(
+            and(
+                eq(interviews.id, interviewId),
+                eq(interviews.user_id, userId)
+            )
+        )
+        .returning();
+
+    const updatedInterview = result[0];
+    if (!updatedInterview) {
+        throw new AppError("Interview not found", 404);
+    }
+    return updatedInterview;
+}
+
+export const deleteInterviewService = async (userId: string, interviewId: string) => {
+    const result = await db.delete(interviews)
+        .where(
+            and(
+                eq(interviews.user_id, userId),
+                eq(interviews.id, interviewId)
+            )
+        )
+        .returning({ id: interviews.id });
+
+    const deletedInterview = result[0];
+    if (!deletedInterview) {
+        throw new AppError("Interview not found", 404);
+    }
+    return deletedInterview;
+}
+
+export const getInterviewByIdService = async (userId: string, interviewId: string) => {
+    const result = await db.select()
+        .from(interviews)
+        .where(
+            and(
+                eq(interviews.id, interviewId),
+                eq(interviews.user_id, userId)
+            )
+        );
+
+    const interview = result[0];
+    return interview;
 }

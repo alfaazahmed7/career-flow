@@ -57,3 +57,32 @@ export interface InterviewListingItem extends Interview {
     company_name: string;
     job_title: string;
 }
+
+export interface UpdateInterviewData {
+    type?: InterviewType;
+    date?: string;
+    time?: string;
+    duration_minutes?: number;
+    location?: string | null;
+    meeting_url?: string | null;
+    status?: "scheduled" | "completed" | "cancelled" | "rescheduled";
+    outcome?: "pending" | "passed" | "failed";
+}
+
+export interface UpdateInterviewResponse {
+    success: boolean;
+    message: string;
+    interview: Interview;
+}
+
+export interface DeleteInterviewResponse {
+    success: boolean;
+    message: string;
+    interviewId: string;
+}
+
+export interface GetMyInterviewByIdResponse {
+    success: boolean,
+    message: string,
+    interview: Interview
+}
