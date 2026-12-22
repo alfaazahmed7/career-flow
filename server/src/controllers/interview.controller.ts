@@ -77,12 +77,22 @@ export const getMyInterviews = async (
     next: NextFunction
 ) => {
     try {
+        const { q, sort, order } = req.query;
+
+        // type checking
+        const search = typeof q === 'string' ? q.trim() : '';
+        const sortBy = typeof sort === 'string' ? sort : 'date';
+        const orderBy = typeof order === 'string' &&
+            order.toUpperCase() === 'ASC'
+            ? 'ASC'
+            : 'DESC';
+
         const userId = req.user?.id;
         if (!userId) {
             throw new AppError("Invalid session", 401);
         }
 
-        const interviews = await getMyInterviewsService(userId);
+        const interviews = await getMyInterviewsService(userId, search, sortBy, orderBy);
 
         return res.status(200).json({
             success: true,

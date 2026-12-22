@@ -16,10 +16,10 @@ export const createInterview = async (
     });
 }
 
-export const getMyInterviews = async (): Promise<GetMyInterviewsResponse> => {
+export const getMyInterviews = async (query: string): Promise<GetMyInterviewsResponse> => {
     const token = await getToken();
 
-    return apiRequest<GetMyInterviewsResponse>("/api/interviews/my-interviews", {
+    return apiRequest<GetMyInterviewsResponse>(`/api/interviews/my-interviews?${query}`, {
         headers: {
             authorization: `Bearer ${token}`
         }

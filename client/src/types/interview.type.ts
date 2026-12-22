@@ -53,6 +53,14 @@ export interface GetMyInterviewsResponse {
     interviews: Interview[];
 }
 
+export interface InterviewPageProps {
+    searchParams: Promise<{
+        q?: string,
+        sort?: string,
+        order?: string
+    }>
+}
+
 export interface InterviewListingItem extends Interview {
     company_name: string;
     job_title: string;

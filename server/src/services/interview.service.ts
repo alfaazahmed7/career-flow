@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, asc, desc, eq, ilike, or } from "drizzle-orm";
 import { db } from "../config/db.js";
 import { applications, interviews } from "../drizzle/schema.js";
 import AppError from "../utils/AppError.js";
@@ -37,15 +37,55 @@ export const createInterviewService = async (
     return interview;
 }
 
+export const getMyInterviewsService = async (
+    userId: string,
+    search: string,
+    sortBy: string,
+    orderBy: string
+) => {
+    // conditions
+    const conditions = [
+        eq(interviews.user_id, userId)
+    ];
 
-export const getMyInterviewsService = async (userId: string) => {
-    const result = await db.select()
-        .from(interviews)
-        .where(
-            eq(interviews.user_id, userId)
+    if (search) {
+        const searchCondition = or(
+            ilike(applications.company_name, `%${search}%`),
+            ilike(applications.title, `%${search}%`)
         );
 
-    const myInterviews = result;
+        if (searchCondition) {
+            conditions.push(searchCondition);
+        }
+    }
+
+    // sorting columns
+    const sortColumns = {
+        date: interviews.date,
+        company_name: applications.company_name,
+        title: applications.title,
+        created_at: interviews.created_at,
+    };
+
+    const sortColumn =
+        sortColumns[sortBy as keyof typeof sortColumns] ??
+        interviews.date;
+
+    const sortDirection =
+        orderBy?.toUpperCase() === "ASC"
+            ? asc(sortColumn)
+            : desc(sortColumn);
+
+    // where condition
+    const whereCondition = and(...conditions);
+
+    const result = await db.select()
+        .from(interviews)
+        .innerJoin(applications, eq(interviews.application_id, applications.id))
+        .where(whereCondition)
+        .orderBy(sortDirection);
+
+    const myInterviews = result.map((row) => row.interviews);
     return myInterviews;
 }
 

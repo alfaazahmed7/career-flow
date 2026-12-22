@@ -4,7 +4,8 @@ import { FiAlertCircle, FiBriefcase, FiPlus } from "react-icons/fi";
 import { getMyInterviews } from "@/services/interview.server.service";
 import { getApplicationById } from "@/services/application.server.service";
 import { InterviewsTable } from "@/components/dashboard/interviews/interviews-table";
-import { Interview, InterviewListingItem } from "@/types/interview.type";
+import { InterviewsToolbar } from "@/components/dashboard/interviews/interviews-toolbar";
+import { Interview, InterviewListingItem, InterviewPageProps } from "@/types/interview.type";
 
 async function prepareInterviews(interviews: Interview[]): Promise<InterviewListingItem[]> {
     const applications = await Promise.all(
@@ -27,12 +28,15 @@ async function prepareInterviews(interviews: Interview[]): Promise<InterviewList
     });
 }
 
-export default async function InterviewsContent() {
+export default async function InterviewsContent({ searchParams }: InterviewPageProps) {
+    const params = await searchParams;
+    const queryString = new URLSearchParams(params as Record<string, string>).toString();
+
     let interviews: InterviewListingItem[] = [];
     let errorMessage = "";
 
     try {
-        const response = await getMyInterviews();
+        const response = await getMyInterviews(queryString);
 
         if (response.success) {
             const interviewList = response.interviews ?? [];
@@ -65,6 +69,8 @@ export default async function InterviewsContent() {
             </div>
 
             <div className="rounded-2xl border border-black/10 bg-white/60 shadow-sm dark:border-white/10 dark:bg-[#151a23]">
+                <InterviewsToolbar />
+
                 {errorMessage ? (
                     <>
                         <div className="border-t border-black/10 dark:border-white/10" />
