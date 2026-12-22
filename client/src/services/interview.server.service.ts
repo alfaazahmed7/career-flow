@@ -1,6 +1,6 @@
 import { apiRequest } from "@/lib/apiRequest";
 import { getToken } from "@/lib/getToken";
-import { CreateInterviewData, CreateInterviewResponse } from "@/types/interview.type";
+import { CreateInterviewData, CreateInterviewResponse, GetMyInterviewsResponse } from "@/types/interview.type";
 
 export const createInterview = async (
     interviewData: CreateInterviewData
@@ -13,5 +13,15 @@ export const createInterview = async (
             authorization: `Bearer ${token}`
         },
         body: interviewData
+    });
+}
+
+export const getMyInterviews = async (): Promise<GetMyInterviewsResponse> => {
+    const token = await getToken();
+
+    return apiRequest<GetMyInterviewsResponse>("/api/interviews/my-interviews", {
+        headers: {
+            authorization: `Bearer ${token}`
+        }
     });
 }

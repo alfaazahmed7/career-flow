@@ -1,0 +1,2 @@
+ALTER TABLE "interviews" ADD COLUMN "user_id" uuid NOT NULL;--> statement-breakpoint
+ALTER TABLE "interviews" ADD CONSTRAINT "interviews_user_id_users_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE;

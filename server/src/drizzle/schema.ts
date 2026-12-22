@@ -96,6 +96,7 @@ export const documents = pgTable('documents', {
 
 export const interviews = pgTable('interviews', {
     id: uuid().primaryKey().defaultRandom(),
+    user_id: uuid().notNull().references(() => users.id, { onDelete: 'cascade' }),
     application_id: uuid().notNull().references(() => applications.id, { onDelete: 'cascade' }),
     type: interviewTypeEnum().notNull(),
     date: timestamp({ withTimezone: true }).notNull(),

@@ -1,12 +1,11 @@
-import Link from "next/link";
+import { Suspense } from "react";
+import InterviewsSkeleton from "@/components/dashboard/skeletons/interviews.skeleton";
+import InterviewsContent from "@/components/dashboard/interviews/interviews-content";
 
-export default function Page() {
-  return (
-    <div>
-      <h1 className="text-2xl font-bold tracking-tight">Interviews</h1>
-      <p className="text-sm text-neutral-600 dark:text-neutral-400">
-        This section is coming soon.
-      </p>
-    </div>
-  );
+export default function InterviewsPage() {
+    return (
+        <Suspense fallback={<InterviewsSkeleton />}>
+            <InterviewsContent />
+        </Suspense>
+    );
 }

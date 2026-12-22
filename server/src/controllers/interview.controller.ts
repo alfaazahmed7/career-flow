@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import { createInterviewService } from "../services/interview.service.js";
+import { createInterviewService, getMyInterviewsService } from "../services/interview.service.js";
 import AppError from "../utils/AppError.js";
 
 const allowedInterviewTypes = [
@@ -35,7 +35,8 @@ export const createInterview = async (
             throw new AppError("duration_minutes must be a positive number", 400);
         }
 
-        const interview = await createInterviewService(userId, {
+        const interview = await createInterviewService({
+            user_id: userId,
             application_id,
             type,
             date,
@@ -53,5 +54,29 @@ export const createInterview = async (
     }
     catch (error) {
         next(error);
+    }
+}
+
+export const getMyInterviews = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const userId = req.user?.id;
+        if (!userId) {
+            throw new AppError("Invalid session", 401);
+        }
+
+        const interviews = await getMyInterviewsService(userId);
+
+        return res.status(200).json({
+            success: true,
+            message: 'Interviews retrieved successfully',
+            interviews
+        });
+    }
+    catch (error) {
+        next(error)
     }
 }

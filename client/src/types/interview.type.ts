@@ -46,3 +46,14 @@ export interface CreateInterviewResponse {
     message: string;
     interview: Interview;
 }
+
+export interface GetMyInterviewsResponse {
+    success: boolean;
+    message: string;
+    interviews: Interview[];
+}
+
+export interface InterviewListingItem extends Interview {
+    company_name: string;
+    job_title: string;
+}

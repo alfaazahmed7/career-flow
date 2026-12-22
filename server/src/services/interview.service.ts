@@ -5,7 +5,6 @@ import AppError from "../utils/AppError.js";
 import { CreateInterviewServiceData } from "../types/interview.type.js";
 
 export const createInterviewService = async (
-    userId: string,
     interviewData: CreateInterviewServiceData
 ) => {
     const [application] = await db.select()
@@ -13,7 +12,7 @@ export const createInterviewService = async (
         .where(
             and(
                 eq(applications.id, interviewData.application_id),
-                eq(applications.user_id, userId)
+                eq(applications.user_id, interviewData.user_id)
             )
         );
 
@@ -23,6 +22,7 @@ export const createInterviewService = async (
 
     const result = await db.insert(interviews)
         .values({
+            user_id: interviewData.user_id,
             application_id: interviewData.application_id,
             type: interviewData.type,
             date: interviewData.date,
@@ -35,4 +35,16 @@ export const createInterviewService = async (
 
     const interview = result[0];
     return interview;
+}
+
+
+export const getMyInterviewsService = async (userId: string) => {
+    const result = await db.select()
+        .from(interviews)
+        .where(
+            eq(interviews.user_id, userId)
+        );
+
+    const myInterviews = result;
+    return myInterviews;
 }
