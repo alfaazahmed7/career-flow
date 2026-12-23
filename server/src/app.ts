@@ -24,6 +24,7 @@ import resourceRoutes from './routes/resource.route.js';
 import documentRoutes from './routes/document.route.js';
 import interviewRoutes from './routes/interview.route.js';
 import overviewRoutes from './routes/overview.route.js';
+import analyticsRoutes from './routes/analytics.route.js';
 
 // routes
 app.use('/api', authRoutes);
@@ -32,6 +33,7 @@ app.use('/api', resourceRoutes);
 app.use('/api', documentRoutes);
 app.use('/api', interviewRoutes);
 app.use('/api', overviewRoutes);
+app.use('/api', analyticsRoutes);
 
 // global error handler
 app.use(errorMiddleware);

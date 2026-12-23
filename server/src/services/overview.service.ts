@@ -6,12 +6,9 @@ import type {
     UpcomingInterview,
 } from "../types/overview.type.js";
 
-const ACTIVE_STATUSES = [
-    "applied",
-    "shortlisted",
-    "interview_scheduled",
-    "interview_completed",
-] as const;
+import {
+    ACTIVE_APPLICATION_STATUSES,
+} from "../utils/application.constants.js";
 
 const UPCOMING_INTERVIEW_STATUSES = ["scheduled", "rescheduled"] as const;
 
@@ -37,7 +34,7 @@ async function getApplicationStatistics(userId: string) {
                 .where(
                     and(
                         eq(applications.user_id, userId),
-                        inArray(applications.current_status, [...ACTIVE_STATUSES])
+                        inArray(applications.current_status, [...ACTIVE_APPLICATION_STATUSES])
                     )
                 ),
             db

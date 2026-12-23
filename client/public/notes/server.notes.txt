@@ -18,3 +18,65 @@ check(
 Here:
 - 'interview_duration_positive' → Constraint name.
 - sql$ > 0`` → The actual validation rule.
+
+5. analytics service
+5.1 -> getApplicationStatusCounts -> .select({
+    status: applications.current_status,
+    count: count(),
+})
+
+You're asking the database to return two things:
+1. Application status.
+2. Number of applications having that status.
+
+5.2 .then((rows) => {
+.then() executes after the database query successfully completes.
+The returned database records are available inside rows.
+
+5.3 APPLICATION_STATUSES.map((status) => [status, 0])
+const APPLICATION_STATUSES = [
+    "applied",
+    "shortlisted",
+    "interview_scheduled",
+    "interview_completed",
+    "offered",
+    "rejected",
+];
+
+[
+    ["applied", 0],
+    ["shortlisted", 0],
+    ["interview_scheduled", 0],
+    ["interview_completed", 0],
+    ["offered", 0],
+    ["rejected", 0]
+]
+
+5.4 as Record<(typeof APPLICATION_STATUSES)[number], number>;
+"This object contains every application status as a key, and each value is a number."
+
+5.5 for (const row of rows) {
+    counts[row.status] = Number(row.count);
+}
+
+{
+    applied: 3,
+    shortlisted: 1,
+    interview_scheduled: 0,
+    interview_completed: 0,
+    offered: 0,
+    rejected: 2
+}
+
+5.2 -> getInterviewStatistics
+5.1 sql<number>
+This is Drizzle's SQL template tag.
+
+It allows you to write custom SQL expressions inside your Drizzle query.
+
+5.2 sql<number>`count(*) filter (where ${interviews.status} = 'completed')`
+- count(*) counts matching rows.
+- FILTER applies a condition to that aggregate.
+- ${interviews.status} safely references the database column.
+- <number> tells TypeScript to treat the result as a number. It doesn't perform runtime conversion.
+Important: FILTER is PostgreSQL's aggregate filtering feature.
