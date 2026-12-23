@@ -1,0 +1,35 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "2023efce-4390-43a3-b7e8-10f7a9573b65",
+  "prevIds": [
+    "4f02ee82-c055-4121-ab7c-b6a75e87b3bf"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "applications",
+        "deadline"
+      ],
+      "writes": [
+        "s|col|public.applications.deadline",
+        "n|col|public.applications.deadline",
+        "e|col|public.applications.deadline"
+      ],
+      "reads": [
+        "n|tbl|public.applications",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"applications\",\"deadline\"]"
+    }
+  ]
+}

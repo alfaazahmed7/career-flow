@@ -145,7 +145,7 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
             Profile
           </Link>
           <Link
-            href='/dashboard'
+            href='/dashboard/overview'
             type="button"
             className="flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/10"
             onClick={closeDropdown}
@@ -287,7 +287,7 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
                         Profile
                       </Link>
                       <Link
-                        href='/dashboard'
+                        href='/dashboard/overview'
                         type="button"
                         className="flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/10"
                         onClick={closeDropdown}

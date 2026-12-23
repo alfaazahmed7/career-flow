@@ -25,7 +25,7 @@ type DashboardLink = {
 };
 
 const dashboardLinks: DashboardLink[] = [
-    { label: "Overview", href: "/dashboard", icon: FiGrid },
+    { label: "Overview", href: "/dashboard/overview", icon: FiGrid },
     { label: "Applications", href: "/dashboard/applications", icon: FiBriefcase },
     { label: "Interviews", href: "/dashboard/interviews", icon: FiCalendar },
     { label: "Career Resources", href: "/dashboard/resources", icon: FiFolder },
