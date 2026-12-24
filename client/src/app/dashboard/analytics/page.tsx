@@ -1,6 +1,6 @@
 import AnalyticsContent from "@/components/dashboard/analytics/analytics-content";
 import AnalyticsError from "@/components/dashboard/analytics/analytics-error";
-import { getJobSearchAnalytics } from "@/services/analytics/analytics.server.service";
+import { getJobSearchAnalytics } from "@/services/analytics.server.service";
 import {
     ANALYTICS_RANGES,
     isValidDateOnly,

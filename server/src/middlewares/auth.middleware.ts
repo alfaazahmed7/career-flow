@@ -2,6 +2,9 @@ import { NextFunction, Request, Response } from "express";
 import AppError from "../utils/AppError.js";
 import jwt from 'jsonwebtoken';
 import { CustomJwtPayload } from "../types/auth.type.js";
+import { db } from "../config/db.js";
+import { users } from "../drizzle/schema.js";
+import { eq } from "drizzle-orm";
 
 export const protect = async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -22,6 +25,14 @@ export const protect = async (req: Request, res: Response, next: NextFunction) =
 
         const decoded = jwt.verify(token, jwtSecret) as CustomJwtPayload;
         if (!decoded.id) {
+            throw new AppError('Invalid session', 401);
+        }
+
+        const user = await db.select({ id: users.id })
+            .from(users)
+            .where(eq(users.id, decoded.id))
+            .limit(1);
+        if (user.length === 0) {
             throw new AppError('Invalid session', 401);
         }
 
