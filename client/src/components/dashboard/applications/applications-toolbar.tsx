@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { FiSearch, FiArrowDown } from "react-icons/fi";
-import { ApplicationOption } from "@/components/dashboard/applications/new/application-options";
+import { ApplicationOption, statusOptions } from "@/components/dashboard/applications/new/application-options";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CustomSelect } from "@/components/ui/custom-select";
 
@@ -13,11 +13,17 @@ const sortOptions: ApplicationOption[] = [
   { value: "company_name-ASC", label: "Company (A-Z)" },
 ];
 
+const statusFilterOptions: ApplicationOption[] = [
+  { value: "all", label: "All statuses" },
+  ...statusOptions,
+];
+
 export function ApplicationsToolbar() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const [search, setSearch] = useState(searchParams.get('q') || '');
+  const activeStatus = searchParams.get('status') || '';
   const activeSort =
     searchParams.get("sort") && searchParams.get("order")
       ? `${searchParams.get("sort")}-${searchParams.get("order")}`
@@ -33,6 +39,21 @@ export function ApplicationsToolbar() {
 
     router.push(`/dashboard/applications?${current.toString()}`);
   };
+
+  const updateStatus = (value: string) => {
+    const current = new URLSearchParams(searchParams.toString());
+
+    current.delete("page");
+
+    if (!value || value === 'all') {
+      current.delete("status");
+    }
+    else {
+      current.set("status", value);
+    }
+
+    router.push(`/dashboard/applications?${current.toString()}`);
+  }
 
   const updateQuery = (key: string, value: string) => {
     const current = new URLSearchParams(searchParams.toString());
@@ -56,10 +77,14 @@ export function ApplicationsToolbar() {
     return () => clearTimeout(delayBounce);
   }, [search]);
 
+
   return (
-    <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-      <div className="relative w-full sm:max-w-sm">
+    <div className="flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+
+      {/* Search */}
+      <div className="relative w-full min-w-0 lg:max-w-sm">
         <FiSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+
         <input
           type="text"
           placeholder="Search by job title or company"
@@ -70,27 +95,37 @@ export function ApplicationsToolbar() {
         />
       </div>
 
-      <div className="flex gap-3">
-        <CustomSelect
-          id="sort-applications"
-          placeholder="Sort by"
-          options={sortOptions}
-          value={activeSort}
-          onChange={updateSort}
-          leftIcon={FiArrowDown}
-        />
-
-        <div className="">
-          <button
-            onClick={() => {
-              router.push(`/dashboard/applications`);
-            }}
-            className="rounded-lg border border-black/10 bg-transparent px-4 py-2.5 text-sm font-medium text-neutral-600 hover:text-white hover:bg-black/10 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-white/10 dark:hover:bg-white/10 dark:text-neutral-300 transition-colors"
-          >
-            Reset
-          </button>
+      {/* Filters */}
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="w-[180px] shrink-0">
+          <CustomSelect
+            id="status-applications"
+            placeholder="Filter by status"
+            options={statusFilterOptions}
+            value={activeStatus}
+            onChange={updateStatus}
+            leftIcon={FiArrowDown}
+          />
         </div>
+
+        <div className="w-[180px] shrink-0">
+          <CustomSelect
+            id="sort-applications"
+            placeholder="Sort by"
+            options={sortOptions}
+            value={activeSort}
+            onChange={updateSort}
+            leftIcon={FiArrowDown}
+          />
+        </div>
+
+        <button
+          onClick={() => router.push("/dashboard/applications")}
+          className="shrink-0 rounded-lg border border-black/10 px-4 py-2.5 text-sm font-medium dark:border-white/10"
+        >
+          Reset
+        </button>
       </div>
     </div>
-  );
+  )
 }

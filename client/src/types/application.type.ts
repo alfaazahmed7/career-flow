@@ -51,7 +51,8 @@ export interface getMyApplicationsResponse {
 export interface ApplicationPageProps {
     searchParams: Promise<{
         q?: string,
-        sort?: string
+        sort?: string,
+        status?: string
     }>
 }
 

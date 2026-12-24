@@ -1,4 +1,4 @@
-import { applications } from "../drizzle/schema.js";
+import { applications, currentStatus } from "../drizzle/schema.js";
 
 export type createApplicationServiceData = typeof applications.$inferInsert;
 
@@ -17,3 +17,5 @@ export type UpdateApplicationInput = {
     url?: string | null;
     date?: Date;
 };
+
+export type ApplicationStatus = (typeof currentStatus.enumValues)[number];

@@ -90,7 +90,7 @@ export function DashboardSidebar() {
     return (
         <>
             {/* Mobile header */}
-            <header className="flex h-16 shrink-0 items-center gap-3 rounded-2xl border border-black/10 bg-white/70 px-4 shadow-sm dark:border-white/10 dark:bg-[#131820] md:hidden">
+            <header className="flex h-16 shrink-0 items-center gap-3 rounded-2xl border border-black/10 bg-white/70 px-4 shadow-sm dark:border-white/10 dark:bg-[#131820] lg:hidden">
                 <button
                     type="button"
                     onClick={() => setIsOpen(true)}
@@ -172,7 +172,7 @@ export function DashboardSidebar() {
 
             {/* Desktop sidebar */}
             <aside
-                className={`hidden md:flex h-full shrink-0 flex-col overflow-hidden rounded-2xl border border-black/10 bg-white/70 shadow-sm dark:border-white/10 dark:bg-[#131820] transition-[width] duration-300 ease-in-out ${collapsed ? "w-[72px]" : "w-64"
+                className={`hidden lg:flex h-full shrink-0 flex-col overflow-hidden rounded-2xl border border-black/10 bg-white/70 shadow-sm dark:border-white/10 dark:bg-[#131820] transition-[width] duration-300 ease-in-out ${collapsed ? "w-[72px]" : "w-64"
                     }`}
             >
                 <div

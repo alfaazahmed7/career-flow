@@ -1,7 +1,7 @@
 import { and, asc, count, desc, eq, ilike, or } from "drizzle-orm";
 import { db } from "../config/db.js";
 import { applications } from "../drizzle/schema.js";
-import { createApplicationServiceData, UpdateApplicationInput } from "../types/application.type.js";
+import { ApplicationStatus, createApplicationServiceData, UpdateApplicationInput } from "../types/application.type.js";
 
 export const createApplicationService = async (userId: string, applicationData: createApplicationServiceData) => {
     const result = await db.insert(applications)
@@ -35,23 +35,28 @@ export const getMyApplicationsService = async (
     sortBy: string,
     orderBy: string,
     page: number,
-    limit: number
+    limit: number,
+    status?: ApplicationStatus
 ) => {
     // conditions
-    const conditions = [];
-
-    if (userId) {
-        conditions.push(
-            eq(applications.user_id, userId)
-        )
-    }
+    const conditions = [
+        eq(applications.user_id, userId)
+    ];
 
     if (search) {
+        const searchConditions = or(
+            ilike(applications.title, `%${search}%`),
+            ilike(applications.company_name, `%${search}%`)
+        )
+
+        if (searchConditions) {
+            conditions.push(searchConditions);
+        }
+    }
+
+    if (status) {
         conditions.push(
-            or(
-                ilike(applications.title, `%${search}%`),
-                ilike(applications.company_name, `%${search}%`)
-            )
+            eq(applications.current_status, status)
         );
     }
 

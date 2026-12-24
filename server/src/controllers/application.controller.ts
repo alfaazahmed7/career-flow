@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { createApplicationService, deleteApplicationService, getApplicationByIdService, getMyApplicationsService, updateApplicationService } from "../services/application.service.js";
-import { UpdateApplicationInput } from "../types/application.type.js";
+import { ApplicationStatus, UpdateApplicationInput } from "../types/application.type.js";
 import AppError from "../utils/AppError.js";
 
 export const createApplication = async (
@@ -65,7 +65,7 @@ export const getMyApplications = async (
     next: NextFunction
 ) => {
     try {
-        const { q, sort, order, page, limit } = req.query;
+        const { q, sort, order, page, limit, status } = req.query;
 
         // type checking
         const search = typeof q === 'string' ? q.trim() : '';
@@ -74,6 +74,26 @@ export const getMyApplications = async (
             order.toUpperCase() === 'ASC'
             ? 'ASC'
             : 'DESC';
+
+        const allowedStatuses = [
+            'applied',
+            'shortlisted',
+            'rejected',
+            'offered',
+            'interview_scheduled',
+            'interview_completed'
+        ];
+
+        if (status !== undefined &&
+            (typeof status !== "string" ||
+                !allowedStatuses.includes(status as ApplicationStatus))
+        ) {
+            throw new AppError("Invalid application status", 400);
+        }
+
+        const statusFilter = typeof status === 'string'
+            ? status as ApplicationStatus
+            : undefined;
 
         const requestedPage = typeof page === 'string'
             ? Number(page)
@@ -104,7 +124,8 @@ export const getMyApplications = async (
             sortBy,
             orderBy,
             currentPage,
-            pageSize
+            pageSize,
+            statusFilter
         );
 
         return res.status(200).json({

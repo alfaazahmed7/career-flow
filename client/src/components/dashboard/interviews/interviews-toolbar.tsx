@@ -20,7 +20,8 @@ export function InterviewsToolbar() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [search, setSearch] = useState(searchParams.get('q') || '');
+  const [search, setSearch] = useState(searchParams.get("q") || "");
+
   const activeSort =
     searchParams.get("sort") && searchParams.get("order")
       ? `${searchParams.get("sort")}-${searchParams.get("order")}`
@@ -40,29 +41,33 @@ export function InterviewsToolbar() {
   const updateQuery = (key: string, value: string) => {
     const current = new URLSearchParams(searchParams.toString());
 
-    if (!value || value === 'all') {
+    if (!value || value === "all") {
       current.delete(key);
-    }
-    else {
+    } else {
       current.set(key, value);
     }
 
-    router.push(`/dashboard/interviews?${current.toString()}`);
-  }
+    current.delete("page");
 
-  // update query params 400ms after user stop typing
+    router.push(`/dashboard/interviews?${current.toString()}`);
+  };
+
+  // update query params 400ms after user stops typing
   useEffect(() => {
     const delayBounce = setTimeout(() => {
-      updateQuery('q', search);
+      updateQuery("q", search);
     }, 400);
 
     return () => clearTimeout(delayBounce);
   }, [search]);
 
   return (
-    <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-      <div className="relative w-full sm:max-w-sm">
+    <div className="flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+
+      {/* Search */}
+      <div className="relative w-full min-w-0 lg:max-w-sm">
         <FiSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+
         <input
           type="text"
           placeholder="Search by company or job title"
@@ -73,26 +78,27 @@ export function InterviewsToolbar() {
         />
       </div>
 
-      <div className="flex gap-3">
-        <CustomSelect
-          id="sort-interviews"
-          placeholder="Sort by"
-          options={sortOptions}
-          value={activeSort}
-          onChange={updateSort}
-          leftIcon={FiArrowDown}
-        />
+      {/* Filters */}
+      <div className="flex flex-wrap items-center gap-3">
 
-        <div className="">
-          <button
-            onClick={() => {
-              router.push(`/dashboard/interviews`);
-            }}
-            className="rounded-lg border border-black/10 bg-transparent px-4 py-2.5 text-sm font-medium text-neutral-600 hover:text-white hover:bg-black/10 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-white/10 dark:hover:bg-white/10 dark:text-neutral-300 transition-colors"
-          >
-            Reset
-          </button>
+        <div className="w-[240px] shrink-0">
+          <CustomSelect
+            id="sort-interviews"
+            placeholder="Sort by"
+            options={sortOptions}
+            value={activeSort}
+            onChange={updateSort}
+            leftIcon={FiArrowDown}
+          />
         </div>
+
+        <button
+          onClick={() => router.push("/dashboard/interviews")}
+          className="shrink-0 rounded-lg border border-black/10 bg-transparent px-4 py-2.5 text-sm font-medium text-neutral-600 transition-colors hover:bg-black/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-white/10 dark:text-neutral-300 dark:hover:bg-white/10"
+        >
+          Reset
+        </button>
+
       </div>
     </div>
   );
