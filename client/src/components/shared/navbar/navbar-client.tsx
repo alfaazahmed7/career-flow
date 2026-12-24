@@ -132,19 +132,6 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
         </div>
         <div className="flex flex-col gap-1 mt-2">
           <Link
-            href='/profile'
-            type="button"
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/10"
-            onClick={closeDropdown}
-          >
-            <div
-              className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 dark:bg-indigo-900/20"
-            >
-              <FiUser className="h-4 w-4 text-indigo-600" />
-            </div>
-            Profile
-          </Link>
-          <Link
             href='/dashboard/overview'
             type="button"
             className="flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/10"
@@ -273,19 +260,6 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
                       </div>
                     </div>
                     <div className="p-2">
-                      <Link
-                        href='/profile'
-                        type="button"
-                        className="flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/10"
-                        onClick={closeDropdown}
-                      >
-                        <div
-                          className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 dark:bg-indigo-900/20"
-                        >
-                          <FiUser className="h-4 w-4 text-indigo-600" />
-                        </div>
-                        Profile
-                      </Link>
                       <Link
                         href='/dashboard/overview'
                         type="button"

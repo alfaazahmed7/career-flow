@@ -47,7 +47,7 @@ export default function AnalyticsTabs({ activeTab, onChange }: AnalyticsTabsProp
         <div
             role="tablist"
             aria-label="Analytics sections"
-            className="flex flex-wrap gap-1 rounded-xl border border-black/10 bg-black/[0.02] p-1 dark:border-white/10 dark:bg-white/[0.03]"
+            className="max-w-[800px] mx-auto flex flex-wrap gap-1 rounded-xl border border-black/10 bg-black/[0.02] p-1 dark:border-white/10 dark:bg-white/[0.03]"
         >
             {tabs.map((tab, index) => {
                 const active = tab.id === activeTab;
