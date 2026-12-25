@@ -1,6 +1,6 @@
 "use server";
 
-import { changePassword, deleteAccount, logoutUser, updateProfile } from "@/services/setting.server.service";
+import { changePassword, deleteAccount, updateProfile } from "@/services/setting.server.service";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -83,20 +83,13 @@ export async function changePasswordAction(
 
 export async function logoutAction(): Promise<SettingsActionResult> {
     try {
-        const response = await logoutUser();
-        if (!response.success) {
-            return {
-                success: false,
-                message: response.message || "Logout failed",
-            };
-        }
-
         const cookieStore = await cookies();
         cookieStore.delete('token');
 
+        revalidatePath("/");
         return {
             success: true,
-            message: response.message || "Logout successful.",
+            message: "User logout successfully",
         };
     } catch (error) {
         return {
@@ -104,7 +97,7 @@ export async function logoutAction(): Promise<SettingsActionResult> {
             message:
                 error instanceof Error
                     ? error.message
-                    : "Logout failed",
+                    : "Logotu user failed",
         };
     }
 }

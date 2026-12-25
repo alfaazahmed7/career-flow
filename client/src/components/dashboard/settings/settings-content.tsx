@@ -69,7 +69,6 @@ export default function SettingsContent({ initialProfile }: { initialProfile: Se
         setIsLoggingOut(true);
         try {
             const result = await logoutAction();
-            console.log(result, 'result');
             if (result.success) {
                 toast.success('Logout successful');
                 router.push('/sign-in');

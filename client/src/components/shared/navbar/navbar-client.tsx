@@ -1,6 +1,5 @@
 "use client";
 
-import { logoutUser } from "@/services/auth.service";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -8,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { FiGrid, FiLogOut, FiMenu, FiUser, FiX } from "react-icons/fi";
 import { HiChevronUpDown } from "react-icons/hi2";
 import { ThemeToggle } from "./theme-toggle";
+import { logoutUserAction } from "@/app/(auth)/logout/action";
 
 export type NavbarUser = {
   name: string;
@@ -16,10 +16,10 @@ export type NavbarUser = {
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Features", href: "/features" },
-  { label: "How It Works", href: "/how-it-works" },
-  { label: "Benefits", href: "/benefits" },
-  { label: "About", href: "/about" },
+  { label: "Features", href: "/#features" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Benefits", href: "/#benefits" },
+  { label: "CTA", href: "/#call-to-action" },
 ];
 
 function isActive(href: string, pathname: string) {
@@ -103,7 +103,7 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
   const handleLogout = useCallback(async () => {
     setIsLoggingOut(true);
     try {
-      await logoutUser();
+      await logoutUserAction();
       router.push("/");
       router.refresh();
     } catch (err) {
