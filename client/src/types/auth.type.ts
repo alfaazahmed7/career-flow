@@ -7,6 +7,7 @@ export interface RegisterUserData {
 export interface RegisterUserResponse {
     success: boolean,
     message: string,
+    token: string,
     user: {
         name: string,
         email: string
@@ -21,6 +22,7 @@ export interface LoginUserData {
 export interface LoginUserResponse {
     success: boolean,
     message: string,
+    token: string,
     user: {
         name: string,
         email: string

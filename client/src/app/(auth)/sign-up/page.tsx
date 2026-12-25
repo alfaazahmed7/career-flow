@@ -2,7 +2,6 @@
 
 import { ThemeToggle } from "@/components/shared/navbar/theme-toggle";
 import { validateEmail, validateName, validateRegisterPassword } from "@/lib/auth-validation";
-import { registerUser } from "@/services/auth.service";
 import { motion } from 'framer-motion';
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -10,6 +9,7 @@ import { useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { FiArrowRight, FiCheck, FiEye, FiEyeOff, FiZap } from "react-icons/fi";
 import { toast } from "react-toastify";
+import { registerUserAction } from "./action";
 
 export function SignUpPage() {
   const [formData, setFormData] = useState({ name: "", email: "", password: "" });
@@ -62,7 +62,7 @@ export function SignUpPage() {
       password: formData.password,
     };
 
-    const register = await registerUser(registrationData);
+    const register = await registerUserAction(registrationData);
     try {
       if (register.success) {
         router.push('/sign-in');

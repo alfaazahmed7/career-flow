@@ -10,6 +10,7 @@ import { useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { FiArrowRight, FiCheck, FiEye, FiEyeOff, FiZap } from "react-icons/fi";
 import { toast } from "react-toastify";
+import { loginUserAction } from "./action";
 
 export function SignInPage() {
   const [formData, setFormData] = useState({ email: "", password: "" });
@@ -52,8 +53,8 @@ export function SignInPage() {
       password: formData.password,
     };
 
-    const login = await loginUser(loginData);
     try {
+      const login = await loginUserAction(loginData);
       if (login.success) {
         router.push('/');
         toast.success('Login successfull');

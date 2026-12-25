@@ -4,20 +4,11 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-providers";
 import { LenisProvider } from "@/components/providers/lenis-provider";
 import { ToastContainer } from "react-toastify";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+import { Analytics } from "@vercel/analytics/next";
 
 const Manrole = Manrope({
   variable: "--font-maprope",
   subsets: ["latin"]
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -41,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           <LenisProvider>{children}</LenisProvider>
           <ToastContainer />
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>
