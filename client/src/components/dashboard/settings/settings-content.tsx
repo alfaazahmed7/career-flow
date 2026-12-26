@@ -87,11 +87,17 @@ export default function SettingsContent({ initialProfile }: { initialProfile: Se
         try {
             const result = await deleteAccountAction({ currentPassword });
             if (result.success) {
-                toast.success('Account deleted successfully');
+                toast.success(`${result.message}` || 'Account deleted successfully');
                 router.push('/sign-in');
+                setIsDeletingAccount(false);
+            }
+            else {
+                toast.error(`${result.message}` || "Failed to delete account. Please try again.");
+                setIsDeletingAccount(false);
             }
         } catch {
             toast.error("Failed to delete account. Please try again.");
+            setIsDeletingAccount(false);
         } finally {
             setIsDeletingAccount(false);
         }

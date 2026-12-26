@@ -20,6 +20,7 @@ import {
   FiLink,
   FiPlus,
 } from "react-icons/fi";
+import { toast } from "react-toastify";
 
 function todayLocalDate() {
   const d = new Date();
@@ -149,9 +150,11 @@ export function CreateApplication() {
       const result = await createApplicationAction(cleanData);
       if (result.success) {
         setFormData(initialFormData);
+        toast.success(`${result.message}` || 'Application created successfully');
         router.push("/dashboard/applications");
       } else {
         setServerError(result.message);
+        toast.error(`${result.message}` || 'Application creation failed');
       }
     } finally {
       setIsLoading(false);

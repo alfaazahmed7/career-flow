@@ -8,7 +8,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FcGoogle } from "react-icons/fc";
-import { FiArrowRight, FiCheck, FiEye, FiEyeOff, FiZap } from "react-icons/fi";
+import { FiArrowRight, FiCheck, FiCopy, FiEye, FiEyeOff, FiZap } from "react-icons/fi";
 import { toast } from "react-toastify";
 import { loginUserAction } from "./action";
 
@@ -26,6 +26,15 @@ export function SignInPage() {
   };
 
   const router = useRouter();
+
+  const copyToClipboard = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success('Copied to clipboard');
+    } catch {
+      toast.error('Failed to copy');
+    }
+  };
 
   const validate = () => {
     let valid = true;
@@ -151,6 +160,47 @@ export function SignInPage() {
                 <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
                   Sign in to continue managing your job search.
                 </p>
+                <div className="mt-4 rounded-lg border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800/50 dark:bg-neutral-900/50">
+                  <div className="flex items-start gap-3">
+                    <FiCheck className="mt-0.5 h-5 w-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                    <div>
+                      <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                        Try the demo
+                      </p>
+                      <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                        To test the application, sign in with these demo credentials:
+                      </p>
+                      <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4 text-sm">
+                        <div className="flex items-center gap-2">
+                          <span className="text-neutral-700 dark:text-neutral-300 font-medium w-16">Email:</span>
+                          <span className="text-neutral-900 dark:text-neutral-100">demo@gmail.com</span>
+                          <button
+                            type="button"
+                            onClick={() => copyToClipboard('demo@gmail.com')}
+                            className="p-1 rounded hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors"
+                            title="Copy email"
+                            aria-label="Copy email"
+                          >
+                            <FiCopy className="h-3.5 w-3.5 text-neutral-500 dark:text-neutral-400" />
+                          </button>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-neutral-700 dark:text-neutral-300 font-medium w-16">Password:</span>
+                          <span className="text-neutral-900 dark:text-neutral-100">Demo.1234</span>
+                          <button
+                            type="button"
+                            onClick={() => copyToClipboard('Demo.1234')}
+                            className="p-1 rounded hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors"
+                            title="Copy password"
+                            aria-label="Copy password"
+                          >
+                            <FiCopy className="h-3.5 w-3.5 text-neutral-500 dark:text-neutral-400" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
                 {serverError && (
                   <div role="alert" className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-600 dark:text-red-400">

@@ -64,9 +64,11 @@ export function ResourcesTable({
         router.refresh();
       } else {
         toast.error(result.message || "Failed to delete resource. Please try again.");
+        setResourceToDelete(null);
       }
     } catch {
       toast.error("Failed to delete resource. Please try again.");
+      setResourceToDelete(null);
     } finally {
       setIsDeleting(false);
     }

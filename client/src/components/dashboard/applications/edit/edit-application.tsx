@@ -20,6 +20,7 @@ import {
   FiHome,
   FiLink,
 } from "react-icons/fi";
+import { toast } from "react-toastify";
 
 function toInputDate(value: string): string {
   return value.split("T")[0];
@@ -142,9 +143,11 @@ export function EditApplication({
     try {
       const result = await updateApplicationAction(applicationId, cleanData);
       if (result.success) {
+        toast.success(`${result.message}` || 'Application edited successfully');
         router.push("/dashboard/applications");
       } else {
         setServerError(result.message);
+        toast.error(`${result.message}` || 'Application editing failed')
       }
     } finally {
       setIsLoading(false);
