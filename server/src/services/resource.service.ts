@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db } from "../config/db.js";
 import { resources } from "../drizzle/schema.js";
 import { CreateResourceData } from "../types/resource.type.js";
@@ -17,7 +17,8 @@ export const createResourceService = async (resourceData: CreateResourceData, us
 export const getMyResourcesService = async (userId: string) => {
     const result = await db.select()
         .from(resources)
-        .where(eq(resources.user_id, userId));
+        .where(eq(resources.user_id, userId))
+        .orderBy(desc(resources.created_at));
 
     const allResources = result;
     return allResources;

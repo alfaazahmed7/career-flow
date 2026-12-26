@@ -121,7 +121,7 @@ export function ApplicationsToolbar() {
 
         <button
           onClick={() => router.push("/dashboard/applications")}
-          className="shrink-0 rounded-lg border border-black/10 px-4 py-2.5 text-sm font-medium dark:border-white/10"
+          className="shrink-0 rounded-lg border border-black/10 px-4 py-2.5 text-sm font-medium dark:border-white/10 cursor-pointer"
         >
           Reset
         </button>

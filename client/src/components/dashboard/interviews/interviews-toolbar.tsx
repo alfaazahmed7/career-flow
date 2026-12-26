@@ -94,7 +94,7 @@ export function InterviewsToolbar() {
 
         <button
           onClick={() => router.push("/dashboard/interviews")}
-          className="shrink-0 rounded-lg border border-black/10 bg-transparent px-4 py-2.5 text-sm font-medium text-neutral-600 transition-colors hover:bg-black/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-white/10 dark:text-neutral-300 dark:hover:bg-white/10"
+          className="shrink-0 rounded-lg border border-black/10 bg-transparent px-4 py-2.5 text-sm font-medium text-neutral-600 transition-colors hover:bg-black/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-white/10 dark:text-neutral-300 dark:hover:bg-white/10 cursor-pointer"
         >
           Reset
         </button>

@@ -66,11 +66,12 @@ export const getMyApplicationsService = async (
         updated_at: applications.updated_at,
         title: applications.title,
         company_name: applications.company_name,
+        date: applications.date
     };
 
     const sortColumn =
         sortColumns[sortBy as keyof typeof sortColumns] ??
-        applications.updated_at;
+        applications.date;
 
     const sortDirection =
         orderBy?.toUpperCase() === "ASC"

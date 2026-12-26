@@ -50,7 +50,8 @@ export const getMyDocumentsService = async (userId: string) => {
     const myDocuments = await db
         .select()
         .from(documents)
-        .where(eq(documents.user_id, userId));
+        .where(eq(documents.user_id, userId))
+        .orderBy(desc(documents.created_at));
 
     const bucketName = process.env.SUPABASE_BUCKET_NAME as string;
 

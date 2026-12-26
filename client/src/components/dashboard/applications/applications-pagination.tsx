@@ -55,7 +55,7 @@ export function ApplicationsPagination({
           type="button"
           disabled={!hasPreviousPage}
           onClick={() => updatePage(currentPage - 1)}
-          className="inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-black/10 px-3 text-sm font-medium transition-colors hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:hover:bg-white/10"
+          className="inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-black/10 px-3 text-sm font-medium transition-colors hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:hover:bg-white/10 cursor-pointer"
         >
           <FiChevronLeft className="h-4 w-4" />
           <span className="hidden sm:inline">Previous</span>
@@ -69,8 +69,8 @@ export function ApplicationsPagination({
             aria-current={currentPage === page ? "page" : undefined}
             onClick={() => updatePage(page)}
             className={`inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-3 text-sm font-medium transition-colors ${currentPage === page
-              ? "border-indigo-600/30 bg-indigo-600/10 text-indigo-600 dark:bg-indigo-400/10 dark:text-indigo-400"
-              : "border-black/10 hover:bg-black/5 dark:border-white/10 dark:hover:bg-white/10"
+              ? "border-indigo-600/30 bg-indigo-600/10 text-indigo-600 dark:bg-indigo-400/10 dark:text-indigo-400 cursor-pointer"
+              : "border-black/10 hover:bg-black/5 dark:border-white/10 dark:hover:bg-white/10 cursor-pointer"
               }`}
           >
             {page}
@@ -82,7 +82,7 @@ export function ApplicationsPagination({
           type="button"
           disabled={!hasNextPage}
           onClick={() => updatePage(currentPage + 1)}
-          className="inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-black/10 px-3 text-sm font-medium transition-colors hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:hover:bg-white/10"
+          className="inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-black/10 px-3 text-sm font-medium transition-colors hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:hover:bg-white/10 cursor-pointer"
         >
           <span className="hidden sm:inline">Next</span>
           <FiChevronRight className="h-4 w-4" />

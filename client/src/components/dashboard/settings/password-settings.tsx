@@ -130,7 +130,7 @@ export default function PasswordSettings({
                             type="button"
                             onClick={() => toggleVisibility("current")}
                             aria-label={showCurrent ? "Hide password" : "Show password"}
-                            className="absolute inset-y-0 right-0 flex items-center px-3 text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200"
+                            className="absolute inset-y-0 right-0 flex items-center px-3 text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200 cursor-pointer"
                         >
                             {showCurrent ? <FiEye className="h-4 w-4" /> : <FiEyeOff className="h-4 w-4" />}
                         </button>
@@ -214,7 +214,7 @@ export default function PasswordSettings({
                 <button
                     type="submit"
                     disabled={submitting || isLoading}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
                 >
                     {submitting ? "Updating..." : "Update Password"}
                 </button>

@@ -7,7 +7,6 @@ export const preventDemoMutation = (
     next: NextFunction
 ) => {
     const demoUserId = process.env.DEMO_USER_ID;
-    console.log(demoUserId, req.user?.id, 'id');
 
     if (demoUserId && req.user?.id === demoUserId) {
         return next(

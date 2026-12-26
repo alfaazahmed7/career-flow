@@ -151,7 +151,7 @@ export function DocumentsTable({
                       href={document.file_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 bg-transparent px-3 py-1.5 text-sm font-medium text-neutral-600 hover:bg-black/5 hover:text-neutral-900 dark:border-white/10 dark:text-neutral-300 dark:hover:bg-white/10 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 bg-transparent px-3 py-1.5 text-sm font-medium text-neutral-600 hover:bg-black/5 hover:text-neutral-900 dark:border-white/10 dark:text-neutral-300 dark:hover:bg-white/10 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 cursor-pointer"
                     >
                       <FiEye className="h-3.5 w-3.5" />
                       View
@@ -161,7 +161,7 @@ export function DocumentsTable({
                       onClick={() => handleDelete(document.id)}
                       title="Delete"
                       aria-label="Delete"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-red-500/10 hover:text-red-600 dark:text-neutral-400 dark:hover:text-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-red-500/10 hover:text-red-600 dark:text-neutral-400 dark:hover:text-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 cursor-pointer"
                     >
                       <FiTrash2 className="h-4 w-4" />
                     </button>

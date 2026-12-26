@@ -69,7 +69,7 @@ export const getMyApplications = async (
 
         // type checking
         const search = typeof q === 'string' ? q.trim() : '';
-        const sortBy = typeof sort === 'string' ? sort : 'updated_at';
+        const sortBy = typeof sort === 'string' ? sort : 'date';
         const orderBy = typeof order === 'string' &&
             order.toUpperCase() === 'ASC'
             ? 'ASC'
@@ -101,7 +101,7 @@ export const getMyApplications = async (
 
         const requestedLimit = typeof limit === 'string'
             ? Number(limit)
-            : 10;
+            : 30;
 
         const currentPage =
             Number.isInteger(requestedPage) && requestedPage > 0
@@ -111,7 +111,7 @@ export const getMyApplications = async (
         const pageSize =
             Number.isInteger(requestedLimit) && requestedLimit > 0
                 ? Math.min(requestedLimit, 100)
-                : 10;
+                : 30;
 
         const userId = req.user?.id;
         if (!userId) {

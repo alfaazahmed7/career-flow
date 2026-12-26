@@ -43,7 +43,7 @@ export default function ProfileSettings({
                     type="button"
                     onClick={() => setEditing(true)}
                     disabled={isLoading}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-black/10 bg-transparent px-4 py-2.5 text-sm font-medium transition-colors hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/10 dark:hover:bg-white/5"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-black/10 bg-transparent px-4 py-2.5 text-sm font-medium transition-colors hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/10 dark:hover:bg-white/5 cursor-pointer"
                 >
                     <FiUser className="h-4 w-4" /> Edit Profile
                 </button>

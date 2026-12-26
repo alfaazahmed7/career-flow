@@ -132,7 +132,7 @@ export default function SettingsContent({ initialProfile }: { initialProfile: Se
                         type="button"
                         onClick={handleLogout}
                         disabled={isLoggingOut}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-black/10 bg-transparent px-4 py-2.5 text-sm font-medium transition-colors hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/10 dark:hover:bg-white/5"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-black/10 bg-transparent px-4 py-2.5 text-sm font-medium transition-colors hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/10 dark:hover:bg-white/5 cursor-pointer"
                     >
                         <FiLogOut className="h-4 w-4" />
                         {isLoggingOut ? "Logging out..." : "Logout"}
@@ -151,7 +151,7 @@ export default function SettingsContent({ initialProfile }: { initialProfile: Se
                     <button
                         type="button"
                         onClick={() => setShowDeleteModal(true)}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-500/20 bg-transparent px-4 py-2.5 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-400/20 dark:text-red-400 dark:hover:bg-red-900/20 dark:hover:text-red-400"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-500/20 bg-transparent px-4 py-2.5 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-400/20 dark:text-red-400 dark:hover:bg-red-900/20 dark:hover:text-red-400 cursor-pointer"
                     >
                         <FiTrash2 className="h-4 w-4" /> Delete Account
                     </button>
