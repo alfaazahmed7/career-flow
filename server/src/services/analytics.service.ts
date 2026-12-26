@@ -166,9 +166,20 @@ function resolveAnalyticsRange(
     }
 
     const now = new Date();
+
+    const bdOffset = 6 * 60 * 60 * 1000;
+
+    const bdNow = new Date(now.getTime() + bdOffset);
+
     const end = new Date(
-        Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 23, 59, 59, 999)
+        Date.UTC(
+            bdNow.getUTCFullYear(),
+            bdNow.getUTCMonth(),
+            bdNow.getUTCDate(),
+            23, 59, 59, 999
+        ) - bdOffset
     );
+
     const days = RANGE_DAY_COUNTS[range] ?? 30;
     const start = toUtcDate(addDays(end, -(days - 1)));
 
