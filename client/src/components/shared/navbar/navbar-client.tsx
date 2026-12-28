@@ -15,7 +15,7 @@ export type NavbarUser = {
 } | null;
 
 const NAV_LINKS = [
-  { label: "Home", href: "/" },
+  { label: "Home", href: "/#home" },
   { label: "Features", href: "/#features" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Benefits", href: "/#benefits" },
@@ -201,15 +201,9 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
             <Link
               key={link.href}
               href={link.href}
-              className={`relative text-sm font-medium transition-colors ${isActive(link.href, pathname)
-                ? "text-neutral-900 dark:text-white"
-                : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
-                }`}
+              className="relative text-sm font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-6 after:h-0.5 after:rounded-full after:bg-indigo-600 dark:after:bg-indigo-400 after:origin-center after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
             >
               {link.label}
-              {isActive(link.href, pathname) && (
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-6 h-0.5 -mb-0.5 rounded-full bg-indigo-600 dark:bg-indigo-400 transition-opacity duration-300" />
-              )}
             </Link>
           ))}
         </nav>

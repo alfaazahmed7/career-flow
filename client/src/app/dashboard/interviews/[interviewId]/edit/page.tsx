@@ -4,6 +4,13 @@ import { EditInterview } from "@/components/dashboard/interviews/edit/edit-inter
 import { getInterviewById } from "@/services/interview.server.service";
 import { getApplicationById } from "@/services/application.server.service";
 import { Interview } from "@/types/interview.type";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Edit Interview – CareerFlow",
+  description:
+    "Update your interview details, including the date, time, duration, interview type, status, meeting link, and location.",
+};
 
 type Props = {
     params: Promise<{

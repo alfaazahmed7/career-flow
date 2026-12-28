@@ -69,7 +69,7 @@ export const getMyApplications = async (
 
         // type checking
         const search = typeof q === 'string' ? q.trim() : '';
-        const sortBy = typeof sort === 'string' ? sort : 'date';
+        const sortBy = typeof sort === 'string' ? sort : 'created_at';
         const orderBy = typeof order === 'string' &&
             order.toUpperCase() === 'ASC'
             ? 'ASC'
@@ -218,7 +218,6 @@ export const deleteApplication = async (
         }
 
         const { applicationId } = req.params;
-        console.log(applicationId, 'applicationId');
         if (!applicationId || typeof applicationId !== "string") {
             throw new AppError("Invalid application ID.", 400);
         }

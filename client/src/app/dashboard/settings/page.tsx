@@ -2,6 +2,13 @@ import { getSettingsProfile } from "@/services/setting.server.service";
 import { Suspense } from "react";
 import SettingsContent from "@/components/dashboard/settings/settings-content";
 import SettingsSkeleton from "@/components/dashboard/settings/settings-skeleton";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Account Settings – CareerFlow",
+  description:
+    "Manage your CareerFlow profile, password, account settings, and sign-out options.",
+};
 
 export default async function SettingsPage() {
     let profile;

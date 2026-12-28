@@ -15,7 +15,6 @@ export async function loginUserAction(
 ): Promise<loginUserActionResult> {
     try {
         const response = await loginUser(data);
-        console.log(response, 'response');
         if (!response.success) {
             return {
                 success: false,

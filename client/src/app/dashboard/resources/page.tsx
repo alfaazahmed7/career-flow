@@ -8,6 +8,13 @@ import { deleteResourceAction } from "@/app/dashboard/resources/delete-resource/
 import { deleteDocumentAction } from "@/app/dashboard/resources/delete-document/actions";
 import Link from "next/link";
 import { FiPlus } from "react-icons/fi";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Career Resources – CareerFlow",
+  description:
+    "Keep your career resources, professional links, resumes, and important documents organized in one place.",
+};
 
 export default async function Page() {
   let resources: Resource[] = [];

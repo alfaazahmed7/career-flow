@@ -81,7 +81,7 @@ export const getMyInterviews = async (
 
         // type checking
         const search = typeof q === 'string' ? q.trim() : '';
-        const sortBy = typeof sort === 'string' ? sort : 'date';
+        const sortBy = typeof sort === 'string' ? sort : 'created_at';
         const orderBy = typeof order === 'string' &&
             order.toUpperCase() === 'ASC'
             ? 'ASC'

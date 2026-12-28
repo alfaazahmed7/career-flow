@@ -6,6 +6,13 @@ import {
     isValidDateOnly,
     type AnalyticsRange,
 } from "@/types/analytics.type";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Job Search Analytics – CareerFlow",
+  description:
+    "View insights into your job search, including application activity, interview trends, and progress over time.",
+};
 
 interface AnalyticsPageProps {
     searchParams: Promise<{

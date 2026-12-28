@@ -69,7 +69,7 @@ export const getMyInterviewsService = async (
 
     const sortColumn =
         sortColumns[sortBy as keyof typeof sortColumns] ??
-        interviews.date;
+        interviews.created_at;
 
     const sortDirection =
         orderBy?.toUpperCase() === "ASC"

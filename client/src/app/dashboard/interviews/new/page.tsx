@@ -2,6 +2,13 @@ import Link from "next/link";
 import { FiAlertCircle, FiArrowLeft } from "react-icons/fi";
 import { CreateInterview } from "@/components/dashboard/interviews/new/create-interview";
 import { getApplicationById } from "@/services/application.server.service";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Schedule Interview – CareerFlow",
+  description:
+    "Schedule a new interview for a job application, including the interview type, date, time, duration, meeting link, and location.",
+};
 
 type NewInterviewPageProps = {
     searchParams: Promise<{

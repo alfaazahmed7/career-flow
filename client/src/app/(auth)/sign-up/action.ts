@@ -15,7 +15,6 @@ export async function registerUserAction(
 ): Promise<registerUserActionResult> {
     try {
         const response = await registerUser(data);
-        console.log(response, 'response');
         if (!response.success) {
             return {
                 success: false,

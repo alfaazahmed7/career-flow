@@ -27,7 +27,6 @@ export default async function ApplicationsContent({ searchParams }: ApplicationP
 
     try {
         const response = await getMyApplications(queryString);
-        console.log(response, 'response');
 
         if (response.success) {
             applications = response.userApplications ?? [];

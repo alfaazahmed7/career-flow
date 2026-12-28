@@ -1,5 +1,12 @@
 import { getDashboardOverview } from "@/services/overview.server.service";
 import OverviewContent from "@/components/dashboard/overview/overview-content";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Dashboard – CareerFlow",
+  description:
+    "Get an overview of your job search activity, application progress, upcoming interviews, and career statistics.",
+};
 
 export default async function OverviewPage() {
     try {

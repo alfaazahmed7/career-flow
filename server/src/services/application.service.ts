@@ -71,7 +71,7 @@ export const getMyApplicationsService = async (
 
     const sortColumn =
         sortColumns[sortBy as keyof typeof sortColumns] ??
-        applications.date;
+        applications.created_at;
 
     const sortDirection =
         orderBy?.toUpperCase() === "ASC"
@@ -147,6 +147,5 @@ export const deleteApplicationService = async (userId: string, applicationId: st
         ).returning({ id: applications.id });
 
     const deletedApplication = result[0];
-    console.log(deletedApplication, 'deletedApplication');
     return deletedApplication;
 }

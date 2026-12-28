@@ -1,6 +1,13 @@
 import { EditApplication } from "@/components/dashboard/applications/edit/edit-application";
 import { getApplicationById } from "@/services/application.server.service";
 import { Application } from "@/types/application.type";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Edit Job Application – CareerFlow",
+  description:
+    "Update the details of your job application, including the role, company, status, application date, and job link.",
+};
 
 type Props = {
   params: Promise<{
@@ -25,7 +32,6 @@ export default async function ApplicationEditPage({ params }: Props) {
     loadError =
       error instanceof Error ? error.message : "Could not load application.";
   }
-  console.log(application, 'application');
 
   return (
     <div className="space-y-6">
