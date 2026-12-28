@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { motion } from "framer-motion";
-import Image from "next/image";
-import { FiSearch, FiHome, FiBriefcase, FiArrowRight, FiCheckCircle } from "react-icons/fi";
-import { ThemeToggle } from "@/components/shared/navbar/theme-toggle";
+import Link from "next/link";
+import { FiBriefcase, FiCheckCircle, FiHome, FiSearch } from "react-icons/fi";
 
 export default function NotFoundPage() {
   return (

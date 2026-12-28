@@ -1,6 +1,6 @@
 "use client";
 
-import { ThemeToggle } from "@/components/shared/navbar/theme-toggle";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { validateEmail } from "@/lib/auth-validation";
 import { motion } from 'framer-motion';
 import Image from "next/image";

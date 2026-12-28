@@ -1,18 +1,16 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { FiGrid, FiLogOut, FiMenu, FiUser, FiX } from "react-icons/fi";
-import { HiChevronUpDown } from "react-icons/hi2";
-import { ThemeToggle } from "./theme-toggle";
-import { logoutUserAction } from "@/app/(auth)/logout/action";
+import { usePathname } from "next/navigation";
+import { Suspense, useCallback, useEffect, useState } from "react";
+import { FiMenu, FiX } from "react-icons/fi";
+import { ThemeToggle } from "../../ui/theme-toggle";
+import { NavbarUserSkeleton } from "./navbar-auth-skeleton";
+import { NavbarUserDesktop } from "./navbar-user-desktop";
+import { NavbarUserMobile } from "./navbar-user-mobile";
+import type { NavbarUser } from "./navbar-user.type";
 
-export type NavbarUser = {
-  name: string;
-  email?: string;
-} | null;
+export type { NavbarUser };
 
 const NAV_LINKS = [
   { label: "Home", href: "/#home" },
@@ -27,56 +25,21 @@ function isActive(href: string, pathname: string) {
   return pathname === href || pathname.startsWith(href + "/");
 }
 
-export function NavbarClient({ user }: { user: NavbarUser }) {
+export function NavbarClient({ userPromise }: { userPromise: Promise<NavbarUser> }) {
   const pathname = usePathname();
-  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
-  const storedPathname = useRef(pathname);
-
-  const userMenuRef = useRef<HTMLDivElement>(null);
-
-  const closeDropdown = useCallback(() => setIsDropdownOpen(false), []);
 
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
 
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeMenu();
-    },
-    [closeMenu]
-  );
-
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        closeDropdown();
-        closeMenu();
-      }
+      if (e.key === "Escape") closeMenu();
     };
     document.addEventListener("keydown", handleEsc);
     return () => document.removeEventListener("keydown", handleEsc);
-  }, [closeDropdown, closeMenu]);
-
-  useEffect(() => {
-    if (storedPathname.current !== pathname) {
-      closeDropdown();
-    }
-    storedPathname.current = pathname;
-  }, [closeDropdown, pathname]);
-
-  useEffect(() => {
-    if (!isDropdownOpen) return;
-    const handleMouseDown = (e: MouseEvent) => {
-      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
-        closeDropdown();
-      }
-    };
-    document.addEventListener("mousedown", handleMouseDown);
-    return () => document.removeEventListener("mousedown", handleMouseDown);
-  }, [isDropdownOpen, closeDropdown]);
+  }, [closeMenu]);
 
   useEffect(() => {
     const scrollHandler = () => setScrolled(window.scrollY > 10);
@@ -92,92 +55,7 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
     return () => window.removeEventListener("resize", handleResize);
   }, [closeMenu]);
 
-  // Helper: initials/first letter
-  const initialLetter = useCallback(() => {
-    if (!user || !user.name) return "U";
-    return user.name[0].toUpperCase();
-  }, [user]);
-
   const showBg = scrolled || isMenuOpen || isDropdownOpen;
-
-  const handleLogout = useCallback(async () => {
-    setIsLoggingOut(true);
-    try {
-      await logoutUserAction();
-      router.push("/");
-      router.refresh();
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setIsLoggingOut(false);
-      closeDropdown();
-    }
-  }, [router, closeDropdown, setIsLoggingOut]);
-
-  const mobileCTA = user
-    ? (
-      <div className="rounded-xl p-3 border border-black/10 dark:border-white/10 mb-4">
-        <div className="flex items-center gap-2">
-          <div
-            className="h-8 w-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center text-sm font-semibold"
-          >
-            {initialLetter()}
-          </div>
-          <div>
-            <p className="text-sm font-medium">{user.name}</p>
-            {user.email && (
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">{user.email}</p>
-            )}
-          </div>
-        </div>
-        <div className="flex flex-col gap-1 mt-2">
-          <Link
-            href='/dashboard/overview'
-            type="button"
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/10"
-            onClick={closeDropdown}
-          >
-            <div
-              className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 dark:bg-indigo-900/20"
-            >
-              <FiGrid className="h-4 w-4 text-indigo-600" />
-            </div>
-            Dashboard
-          </Link>
-          <button
-            type="button"
-            disabled={isLoggingOut}
-            className={`flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors text-red-600 dark:text-red-400 hover:bg-red-500/10 ${isLoggingOut ? "opacity-50" : ""}`}
-            onClick={handleLogout}
-          >
-            <div
-              className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-500/10"
-            >
-              <FiLogOut className="h-4 w-4 text-red-600 dark:text-red-400" />
-            </div>
-            {isLoggingOut ? "Logging out..." : "Logout"}
-          </button>
-        </div>
-      </div>
-    )
-    : (
-      <>
-        <Link
-          href="/sign-in"
-          onClick={closeMenu}
-          className="block text-center py-2.5 rounded-lg border border-neutral-300 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-        >
-          Login
-        </Link>
-        <Link
-          href="/sign-up"
-          onClick={closeMenu}
-          className="block text-center py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-medium shadow-sm hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-colors"
-        >
-          Get Started
-        </Link>
-      </>
-    );
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 h-16 border-b border-transparent transition-all duration-300">
@@ -212,96 +90,13 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
         <div className="hidden lg:flex items-center gap-3">
           <ThemeToggle />
 
-          {user ? (
-            <div ref={userMenuRef}>
-              <button
-                type="button"
-                onClick={() => setIsDropdownOpen((open) => !open)}
-                aria-haspopup="menu"
-                aria-expanded={isDropdownOpen}
-                className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white py-1 pl-1 pr-2.5 text-sm font-medium transition-colors hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-white/10 dark:bg-[#141922] dark:hover:bg-white/10"
-              >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-sm font-semibold text-white shadow-sm">
-                  {initialLetter()}
-                </span>
-                <span className="max-w-[140px] truncate">{user.name}</span>
-                <HiChevronUpDown className="h-4 w-4 text-neutral-500 dark:text-neutral-400" />
-              </button>
-
-              <AnimatePresence>
-                {isDropdownOpen && (
-                  <motion.div
-                    role="menu"
-                    initial={{ opacity: 0, scale: 0.95, y: -6 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.95, y: -6 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute right-0 top-full mt-2 w-72 origin-top-right overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10 dark:border-white/10 dark:bg-[#141922] dark:shadow-black/40"
-                  >
-                    <div className="p-4 border-b border-black/10 dark:border-white/10">
-                      <div className="flex items-center gap-3">
-                        <div
-                          className="h-11 w-11 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center text-sm font-semibold"
-                        >
-                          {initialLetter()}
-                        </div>
-                        <div>
-                          <p className="text-sm font-semibold truncate">{user.name}</p>
-                          {user.email && (
-                            <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate">{user.email}</p>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="p-2">
-                      <Link
-                        href='/dashboard/overview'
-                        type="button"
-                        className="flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors hover:bg-black/5 dark:hover:bg-white/10"
-                        onClick={closeDropdown}
-                      >
-                        <div
-                          className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 dark:bg-indigo-900/20"
-                        >
-                          <FiGrid className="h-4 w-4 text-indigo-600" />
-                        </div>
-                        Dashboard
-                      </Link>
-                      <div className="my-1 h-px bg-black/10 dark:bg-white/10" />
-                      <button
-                        type="button"
-                        disabled={isLoggingOut}
-                        className={`flex w-full items-center gap-3 rounded-xl px-3 py-1 text-sm font-medium transition-colors text-red-600 dark:text-red-400 hover:bg-red-500/10 cursor-pointer ${isLoggingOut ? "opacity-50" : ""}`}
-                        onClick={handleLogout}
-                      >
-                        <div
-                          className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-500/10"
-                        >
-                          <FiLogOut className="h-4 w-4 text-red-600 dark:text-red-400" />
-                        </div>
-                        {isLoggingOut ? "Logging out..." : "Logout"}
-                      </button>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          ) : (
-            <>
-              <Link
-                href="/sign-in"
-                className="text-sm font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 px-3 py-1.5 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-              >
-                Login
-              </Link>
-              <Link
-                href="/sign-up"
-                className="px-4 py-1.5 rounded-lg bg-indigo-600 text-white text-sm font-medium shadow-sm hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-colors"
-              >
-                Get Started
-              </Link>
-            </>
-          )}
+          <Suspense fallback={<NavbarUserSkeleton variant="desktop" />}>
+            <NavbarUserDesktop
+              userPromise={userPromise}
+              isDropdownOpen={isDropdownOpen}
+              onIsDropdownOpenChange={setIsDropdownOpen}
+            />
+          </Suspense>
         </div>
 
         {/* Mobile: theme toggle + hamburger */}
@@ -326,7 +121,6 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
           : "opacity-0 pointer-events-none invisible max-h-0"
           }`}
         aria-hidden={!isMenuOpen}
-        onKeyDown={(e) => handleKeyDown(e.nativeEvent)}
       >
         <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
           {NAV_LINKS.map((link) => (
@@ -348,7 +142,9 @@ export function NavbarClient({ user }: { user: NavbarUser }) {
         </nav>
 
         <div className="mt-4 border-t border-black/10 dark:border-white/10 pt-4 flex flex-col gap-2">
-          {mobileCTA}
+          <Suspense fallback={<NavbarUserSkeleton variant="mobile" />}>
+            <NavbarUserMobile userPromise={userPromise} onCloseMenu={closeMenu} />
+          </Suspense>
         </div>
       </div>
     </header>

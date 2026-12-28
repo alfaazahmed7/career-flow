@@ -1,21 +1,25 @@
+import { cache } from "react";
 import { getMe } from "@/services/auth.server.service";
-import { NavbarClient, NavbarUser } from "./navbar-client";
+import { NavbarClient } from "./navbar-client";
+import type { NavbarUser } from "./navbar-user.type";
 
-export async function Navbar() {
-  let user: NavbarUser | null = null;
-
+const getNavbarUser = cache(async (): Promise<NavbarUser> => {
   try {
     const res = await getMe();
 
-    if (res?.user) {
-      user = {
-        name: res.user.name,
-        email: res.user.email,
-      };
-    }
-  } catch {
-    user = null;
-  }
+    if (!res?.user) return null;
 
-  return <NavbarClient user={user} />;
+    return {
+      name: res.user.name,
+      email: res.user.email,
+    };
+  } catch {
+    return null;
+  }
+});
+
+export function Navbar() {
+  const userPromise = getNavbarUser();
+
+  return <NavbarClient userPromise={userPromise} />;
 }
