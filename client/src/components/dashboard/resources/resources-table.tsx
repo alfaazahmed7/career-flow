@@ -122,13 +122,13 @@ export function ResourcesTable({
                 className="border-t border-black/10 dark:border-white/10 transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
               >
                 <td className="px-5 py-4 align-middle">
-                  <span className="block max-w-xs truncate font-medium text-neutral-900 dark:text-neutral-100"
+                  <span className="block max-w-3xs truncate font-medium text-neutral-900 dark:text-neutral-100"
                   >{resource.name}</span>
                 </td>
                 <td className="px-5 py-4 align-middle">
                   <div className="flex items-center gap-2">
                     <span
-                      className="truncate text-neutral-700 dark:text-neutral-300"
+                      className="truncate max-w-md text-neutral-700 dark:text-neutral-300"
                       title={resource.url}
                     >
                       {resource.url}

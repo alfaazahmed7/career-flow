@@ -188,7 +188,7 @@ export function InterviewsTable({ interviews }: { interviews: InterviewListingIt
                                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600/10 text-xs font-semibold text-indigo-600 dark:bg-indigo-400/10 dark:text-indigo-400">
                                             {interview.company_name.charAt(0).toUpperCase()}
                                         </span>
-                                        <span className="truncate font-medium">{interview.company_name}</span>
+                                        <span className="truncate max-w-[200px] font-medium">{interview.company_name}</span>
                                     </div>
                                 </td>
                                 <td className="px-5 py-4 align-middle">

@@ -152,7 +152,7 @@ export function ApplicationsTable({ applications, onDelete }: { applications: Ap
                   <span className="block max-w-[260px] truncate font-medium">{application.title}</span>
                 </td>
                 <td className="px-5 py-4 align-middle">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 max-w-[300px]">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600/10 text-xs font-semibold text-indigo-600 dark:bg-indigo-400/10 dark:text-indigo-400">
                       {application.company_name.charAt(0).toUpperCase()}
                     </span>
